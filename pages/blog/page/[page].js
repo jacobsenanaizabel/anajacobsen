@@ -24,8 +24,9 @@ export async function getStaticPaths({ locales }) {
 export async function getStaticProps(context) {
   const {
     params: { page },
+    locale,
   } = context
-  const posts = await getAllFilesFrontMatter('blog')
+  const posts = await getAllFilesFrontMatter('blog', locale)
   const pageNumber = parseInt(page)
   const initialDisplayPosts = posts.slice(
     POSTS_PER_PAGE * (pageNumber - 1),

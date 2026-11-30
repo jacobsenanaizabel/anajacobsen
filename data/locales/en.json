@@ -55,5 +55,6 @@
   "about.seo": "About me - {name}",
   "underConstruction": "Under Construction",
   "roadworkAlt": "roadwork sign",
-  "tagsLabel": "Tags"
+  "tagsLabel": "Tags",
+  "post.fallbackNotice": "This post is not available in your language yet. Showing the English version."
 }

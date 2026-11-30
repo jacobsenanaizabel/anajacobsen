@@ -55,5 +55,6 @@
   "about.seo": "Sobre mim - {name}",
   "underConstruction": "Em construção",
   "roadworkAlt": "placa de obras",
-  "tagsLabel": "Tags"
+  "tagsLabel": "Tags",
+  "post.fallbackNotice": "Esta publicação ainda não está disponível no seu idioma. Mostrando a versão em inglês."
 }

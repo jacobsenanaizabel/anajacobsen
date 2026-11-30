@@ -22,12 +22,12 @@ export async function getStaticPaths({ locales }) {
   }
 }
 
-export async function getStaticProps({ params }) {
-  const allPosts = await getAllFilesFrontMatter('blog')
+export async function getStaticProps({ params, locale }) {
+  const allPosts = await getAllFilesFrontMatter('blog', locale)
   const postIndex = allPosts.findIndex((post) => formatSlug(post.slug) === params.slug.join('/'))
   const prev = allPosts[postIndex + 1] || null
   const next = allPosts[postIndex - 1] || null
-  const post = await getFileBySlug('blog', params.slug.join('/'))
+  const post = await getFileBySlug('blog', params.slug.join('/'), locale)
   const authorList = post.frontMatter.authors || ['default']
   const authorPromise = authorList.map(async (author) => {
     const authorResults = await getFileBySlug('authors', [author])
@@ -50,6 +50,11 @@ export default function Blog({ post, authorDetails, prev, next }) {
 
   return (
     <>
+      {frontMatter.isFallback && (
+        <p className="mx-auto mt-4 max-w-3xl rounded-sm bg-primary-50 px-4 py-2 text-center text-sm text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+          {t('post.fallbackNotice')}
+        </p>
+      )}
       {frontMatter.draft !== true ? (
         <MDXLayoutRenderer
           layout={frontMatter.layout || DEFAULT_LAYOUT}
