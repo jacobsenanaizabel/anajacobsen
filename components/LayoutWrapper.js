@@ -10,12 +10,18 @@ import ThemeSwitch from './ThemeSwitch'
 const LayoutWrapper = ({ children }) => {
   return (
     <SectionContainer>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-rose-900"
+      >
+        Skip to content
+      </a>
       <div className="flex h-screen flex-col justify-between">
         <header className="flex items-center justify-between">
           <div>
             <Link href="/" aria-label={siteMetadata.headerTitle}>
-              <div className="flex items-center justify-between text-white">
-                <div className="mr-3">
+              <div className="flex items-center justify-between text-rose-900 dark:text-gray-100">
+                <div className="mr-3" aria-hidden="true">
                   <Logo />
                 </div>
                 {typeof siteMetadata.headerTitle === 'string' ? (
@@ -29,22 +35,24 @@ const LayoutWrapper = ({ children }) => {
             </Link>
           </div>
           <div className="flex items-center text-base leading-5">
-            <div className="hidden sm:block">
+            <nav aria-label="Main" className="hidden sm:block">
               {headerNavLinks.map((link) => (
                 <Link
                   key={link.title}
                   href={link.href}
-                  className="p-1 font-medium text-white sm:p-4"
+                  className="p-1 font-medium text-rose-900 sm:p-4 dark:text-gray-100"
                 >
                   {link.title}
                 </Link>
               ))}
-            </div>
+            </nav>
             <ThemeSwitch />
             <MobileNav />
           </div>
         </header>
-        <main className="mb-auto">{children}</main>
+        <main id="main-content" className="mb-auto">
+          {children}
+        </main>
         <Footer />
       </div>
     </SectionContainer>

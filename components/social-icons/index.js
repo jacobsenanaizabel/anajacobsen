@@ -24,13 +24,14 @@ const SocialIcon = ({ kind, href, size = 8 }) => {
 
   return (
     <a
-      className="text-sm text-gray-500 transition hover:text-gray-600"
+      className="rounded-sm text-sm text-gray-800 transition hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-rose-900 focus-visible:outline-hidden dark:focus-visible:ring-rose-400"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
     >
       <span className="sr-only">{kind}</span>
       <SocialSvg
+        aria-hidden="true"
         className={`fill-current text-gray-700 hover:text-blue-500 dark:text-gray-200 dark:hover:text-blue-400 h-${size} w-${size}`}
       />
     </a>
