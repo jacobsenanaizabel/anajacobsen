@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
+import { useTranslation } from '@/lib/i18n'
 
 const ThemeSwitch = () => {
+  const { t } = useTranslation()
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme, resolvedTheme } = useTheme()
 
@@ -10,7 +12,7 @@ const ThemeSwitch = () => {
 
   return (
     <button
-      aria-label="Toggle Dark Mode"
+      aria-label={t('toggleDarkMode')}
       type="button"
       className="mr-1 ml-1 h-8 w-8 rounded-sm p-1 sm:ml-4"
       onClick={() => setTheme(theme === 'dark' || resolvedTheme === 'dark' ? 'light' : 'dark')}

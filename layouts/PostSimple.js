@@ -6,8 +6,10 @@ import siteMetadata from '@/data/siteMetadata'
 import formatDate from '@/lib/utils/formatDate'
 import Comments from '@/components/comments'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
+import { useTranslation } from '@/lib/i18n'
 
 export default function PostLayout({ frontMatter, authorDetails, next, prev, children }) {
+  const { t, locale } = useTranslation()
   const { date, title } = frontMatter
 
   return (
@@ -20,9 +22,9 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
             <div className="space-y-1 border-b border-gray-200 pb-10 text-center dark:border-gray-700">
               <dl>
                 <div>
-                  <dt className="sr-only">Published on</dt>
+                  <dt className="sr-only">{t('publishedOn')}</dt>
                   <dd className="text-base leading-6 font-medium text-gray-800 dark:text-gray-400">
-                    <time dateTime={date}>{formatDate(date)}</time>
+                    <time dateTime={date}>{formatDate(date, locale)}</time>
                   </dd>
                 </div>
               </dl>

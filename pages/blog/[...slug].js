@@ -1,19 +1,23 @@
 import fs from 'fs'
 import PageTitle from '@/components/PageTitle'
 import generateRss from '@/lib/generate-rss'
+import { useTranslation } from '@/lib/i18n'
 import { MDXLayoutRenderer } from '@/components/MDXComponents'
 import { formatSlug, getAllFilesFrontMatter, getFileBySlug, getFiles } from '@/lib/mdx'
 
 const DEFAULT_LAYOUT = 'PostLayout'
 
-export async function getStaticPaths() {
+export async function getStaticPaths({ locales }) {
   const posts = getFiles('blog')
   return {
-    paths: posts.map((p) => ({
-      params: {
-        slug: formatSlug(p).split('/'),
-      },
-    })),
+    paths: locales.flatMap((locale) =>
+      posts.map((p) => ({
+        params: {
+          slug: formatSlug(p).split('/'),
+        },
+        locale,
+      }))
+    ),
     fallback: false,
   }
 }
@@ -41,6 +45,7 @@ export async function getStaticProps({ params }) {
 }
 
 export default function Blog({ post, authorDetails, prev, next }) {
+  const { t } = useTranslation()
   const { mdxSource, toc, frontMatter } = post
 
   return (
@@ -58,8 +63,8 @@ export default function Blog({ post, authorDetails, prev, next }) {
       ) : (
         <div className="mt-24 text-center">
           <PageTitle>
-            Under Construction{' '}
-            <span role="img" aria-label="roadwork sign">
+            {t('underConstruction')}{' '}
+            <span role="img" aria-label={t('roadworkAlt')}>
               🚧
             </span>
           </PageTitle>

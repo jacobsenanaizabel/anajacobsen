@@ -2,6 +2,7 @@ import { getAllFilesFrontMatter } from '@/lib/mdx'
 import siteMetadata from '@/data/siteMetadata'
 import ListLayout from '@/layouts/ListLayout'
 import { PageSEO } from '@/components/SEO'
+import { useTranslation } from '@/lib/i18n'
 
 export const POSTS_PER_PAGE = 5
 
@@ -17,14 +18,18 @@ export async function getStaticProps() {
 }
 
 export default function Blog({ posts, initialDisplayPosts, pagination }) {
+  const { t, locale } = useTranslation()
   return (
     <>
-      <PageSEO title={`Blog - ${siteMetadata.author}`} description={siteMetadata.description} />
+      <PageSEO
+        title={`${t('nav.blog')} - ${siteMetadata.author}`}
+        description={siteMetadata.descriptions[locale]}
+      />
       <ListLayout
         posts={posts}
         initialDisplayPosts={initialDisplayPosts}
         pagination={pagination}
-        title="All Posts"
+        title={t('allPosts')}
       />
     </>
   )

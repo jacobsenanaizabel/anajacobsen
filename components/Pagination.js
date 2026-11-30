@@ -1,15 +1,17 @@
 import Link from '@/components/Link'
+import { useTranslation } from '@/lib/i18n'
 
 export default function Pagination({ totalPages, currentPage }) {
+  const { t } = useTranslation()
   const prevPage = parseInt(currentPage) - 1 > 0
   const nextPage = parseInt(currentPage) + 1 <= parseInt(totalPages)
 
   return (
     <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-      <nav aria-label="Pagination" className="flex justify-between">
+      <nav aria-label={t('pagination')} className="flex justify-between">
         {!prevPage && (
           <span aria-disabled="true" className="cursor-auto opacity-50">
-            Previous
+            {t('previous')}
           </span>
         )}
         {prevPage && (
@@ -18,20 +20,18 @@ export default function Pagination({ totalPages, currentPage }) {
             className="rounded-sm"
             href={currentPage - 1 === 1 ? `/blog/` : `/blog/page/${currentPage - 1}`}
           >
-            Previous
+            {t('previous')}
           </Link>
         )}
-        <span>
-          {currentPage} of {totalPages}
-        </span>
+        <span>{t('pageOf', { current: currentPage, total: totalPages })}</span>
         {!nextPage && (
           <span aria-disabled="true" className="cursor-auto opacity-50">
-            Next
+            {t('next')}
           </span>
         )}
         {nextPage && (
           <Link rel="next" className="rounded-sm" href={`/blog/page/${currentPage + 1}`}>
-            Next
+            {t('next')}
           </Link>
         )}
       </nav>

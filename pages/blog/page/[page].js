@@ -3,13 +3,17 @@ import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
 import ListLayout from '@/layouts/ListLayout'
 import { POSTS_PER_PAGE } from '../../blog'
+import { useTranslation } from '@/lib/i18n'
 
-export async function getStaticPaths() {
+export async function getStaticPaths({ locales }) {
   const totalPosts = await getAllFilesFrontMatter('blog')
   const totalPages = Math.ceil(totalPosts.length / POSTS_PER_PAGE)
-  const paths = Array.from({ length: totalPages }, (_, i) => ({
-    params: { page: (i + 1).toString() },
-  }))
+  const paths = locales.flatMap((locale) =>
+    Array.from({ length: totalPages }, (_, i) => ({
+      params: { page: (i + 1).toString() },
+      locale,
+    }))
+  )
 
   return {
     paths,
@@ -42,14 +46,15 @@ export async function getStaticProps(context) {
 }
 
 export default function PostPage({ posts, initialDisplayPosts, pagination }) {
+  const { t, locale } = useTranslation()
   return (
     <>
-      <PageSEO title={siteMetadata.title} description={siteMetadata.description} />
+      <PageSEO title={siteMetadata.title} description={siteMetadata.descriptions[locale]} />
       <ListLayout
         posts={posts}
         initialDisplayPosts={initialDisplayPosts}
         pagination={pagination}
-        title="All Posts"
+        title={t('allPosts')}
       />
     </>
   )

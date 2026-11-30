@@ -1,3 +1,5 @@
+import { useTranslation } from '@/lib/i18n'
+
 /**
  * @typedef TocHeading
  * @prop {string} value
@@ -28,6 +30,7 @@ const TOCInline = ({
   asDisclosure = false,
   exclude = '',
 }) => {
+  const { t } = useTranslation()
   const re = Array.isArray(exclude)
     ? new RegExp('^(' + exclude.join('|') + ')$', 'i')
     : new RegExp('^(' + exclude + ')$', 'i')
@@ -51,7 +54,7 @@ const TOCInline = ({
     <>
       {asDisclosure ? (
         <details open>
-          <summary className="ml-6 pt-2 pb-2 text-xl font-bold">Table of Contents</summary>
+          <summary className="ml-6 pt-2 pb-2 text-xl font-bold">{t('tocTitle')}</summary>
           <div className="ml-6">{tocList}</div>
         </details>
       ) : (
