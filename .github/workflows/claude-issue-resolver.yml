@@ -8,6 +8,11 @@ jobs:
   solve-issue:
     if: github.event.label.name == 'claude'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # One run per issue at a time; re-labeling cancels the older run
+    concurrency:
+      group: claude-issue-${{ github.event.issue.number }}
+      cancel-in-progress: true
     permissions:
       contents: write
       pull-requests: write
@@ -32,11 +37,23 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Run Claude Code
+        id: claude
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          # Model: Sonnet by default (much cheaper than Opus). To change it without
+          # editing this file, set the repository variable CLAUDE_MODEL
+          # (Settings > Secrets and variables > Actions > Variables), e.g. "opus".
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'sonnet' }}
+          # Max turns: override with the repository variable CLAUDE_MAX_TURNS.
+          CLAUDE_MAX_TURNS: ${{ vars.CLAUDE_MAX_TURNS || '100' }}
+          # Quieter lint/build output = fewer tokens in Claude's context
+          NODE_OPTIONS: --no-deprecation
+          NEXT_TELEMETRY_DISABLED: '1'
+          NPM_CONFIG_UPDATE_NOTIFIER: 'false'
+          NPM_CONFIG_FUND: 'false'
         run: |
           BRANCH_NAME="claude/issue-${ISSUE_NUMBER}"
 
@@ -44,28 +61,54 @@ jobs:
           git config user.email "claude-bot@users.noreply.github.com"
           git checkout -b "$BRANCH_NAME"
 
-          claude -p "You are a Senior Software Engineer with extensive industry experience, focused on writing minimalist, clean, simple, and testable code grounded in SOLID principles.
+          # CLAUDE.md is loaded automatically by Claude Code, so the prompt does
+          # not ask to read it again.
+          set +e
+          claude -p "Resolve GitHub issue #${ISSUE_NUMBER} in this repository, following the rules in CLAUDE.md.
 
-          You are tasked with resolving GitHub Issue #${ISSUE_NUMBER}:
           Title: ${ISSUE_TITLE}
-          Description:
+
           ${ISSUE_BODY}
 
-          Follow this strict workflow:
-          1. Context & Architecture: Read \`CLAUDE.md\` and \`ARCHITECTURE.md\` (if present) first to understand project conventions, structure, and constraints.
-          2. Tests: if the project has a test suite, write failing tests BEFORE changing behavior. This project currently has none, so do not invent a test framework; follow the definition of done in \`CLAUDE.md\`.
-          3. Minimalist Implementation: Implement the simplest, cleanest change, strictly adhering to existing project patterns. Avoid over-engineering.
-          4. Verification: Run \`npm run lint\` and \`npm run build\`. Both must pass with zero errors.
-          5. Git:
-             - Create atomic, well-structured commits following Conventional Commits (e.g., \`feat: ...\`, \`fix: ...\`, \`docs: ...\`) on the current branch \`${BRANCH_NAME}\`.
-             - Do NOT push and do NOT open a Pull Request. The workflow does that after you finish." \
-          --allowedTools "Edit,Write,Read,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(npm:*),Bash(npx:*)" \
-          --max-turns 35
+          How to work:
+          - Make the simplest change that meets the issue's acceptance criteria. Follow existing patterns. No over-engineering, no unrelated refactors.
+          - Work efficiently: find code with Grep/Glob first and read only the files you need. Read ARCHITECTURE.md only if you cannot tell where something lives. Do not explore unrelated folders, and do not re-read a file you just edited.
+          - Run \`npm run lint\` after changes. Run \`npm run build\` once at the end (it is slow), and again only if you fix something it reported.
+          - Commit on the current branch \`${BRANCH_NAME}\` as soon as each task from the issue works, using Conventional Commits (\`feat:\`, \`fix:\`, \`docs:\`...). Turns are limited and only committed work is kept.
+          - Do NOT push and do NOT open a Pull Request; the workflow does that.
+          - When finished, reply with one short line. No summary." \
+            --model "$CLAUDE_MODEL" \
+            --max-turns "$CLAUDE_MAX_TURNS" \
+            --allowedTools "Edit,Write,Read,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(npm:*),Bash(npx:*)" \
+            --disallowedTools "Task,Agent,WebFetch,WebSearch" \
+            --output-format json > claude-result.json
+          CLAUDE_EXIT=$?
+          set -e
+
+          # Report turns and cost in the run summary, to track spending per issue
+          if [ -s claude-result.json ] && jq -e . claude-result.json > /dev/null 2>&1; then
+            jq -r '"| Model | Result | Turns | Cost (USD) | Duration |",
+                   "|---|---|---|---|---|",
+                   "| \(env.CLAUDE_MODEL) | \(.subtype) | \(.num_turns) | \(.total_cost_usd // 0 | . * 100 | round / 100) | \(.duration_ms / 1000 | round)s |"' \
+              claude-result.json | tee -a "$GITHUB_STEP_SUMMARY"
+            SUBTYPE=$(jq -r '.subtype' claude-result.json)
+          else
+            echo "Claude Code did not return a JSON result:"; cat claude-result.json || true
+            SUBTYPE="error"
+          fi
+
+          if [ "$CLAUDE_EXIT" -ne 0 ] || [ "$SUBTYPE" != "success" ]; then
+            echo "::error::Claude Code did not finish (result: ${SUBTYPE}, exit code: ${CLAUDE_EXIT})"
+            exit 1
+          fi
 
       # Pushing and opening the PR happen here, outside Claude, so any failure
       # stops the job with a visible error instead of being swallowed.
+      # Runs even when Claude fails (e.g. max turns) so committed work is not lost.
       - name: Push branch & open PR
+        if: ${{ !cancelled() }}
         env:
+          CLAUDE_OUTCOME: ${{ steps.claude.outcome }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -75,8 +118,18 @@ jobs:
 
           COMMITS=$(git rev-list --count "origin/${BASE_BRANCH}..HEAD")
           if [ "$COMMITS" = "0" ]; then
-            gh issue comment "$ISSUE_NUMBER" --body "Claude Code finished but made no commits, so there is nothing to open a Pull Request for. Please check the workflow logs."
+            if [ "$CLAUDE_OUTCOME" = "success" ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "Claude Code finished but made no commits, so there is nothing to open a Pull Request for. Please check the workflow logs."
+            else
+              gh issue comment "$ISSUE_NUMBER" --body "Claude Code stopped before committing anything (it may have reached the turn limit). Consider splitting this issue into smaller ones. Please check the workflow logs."
+            fi
             exit 1
+          fi
+
+          # Claude failed or hit the turn limit: open a draft PR with what was committed
+          DRAFT_FLAG=""
+          if [ "$CLAUDE_OUTCOME" != "success" ]; then
+            DRAFT_FLAG="--draft"
           fi
 
           # The bot owns this branch: overwrite results from earlier runs
@@ -89,11 +142,16 @@ jobs:
               echo
               echo "Automated change by Claude Code."
               echo
+              if [ -n "$DRAFT_FLAG" ]; then
+                echo "> [!WARNING]"
+                echo "> Claude Code stopped before finishing (likely the turn limit). This draft contains only the committed part of the work. Review what is missing against the issue before merging."
+                echo
+              fi
               echo "## Commits"
               git log --format='- %s' "origin/${BASE_BRANCH}..HEAD"
             } > pr-body.md
 
-            if ! PR_URL=$(gh pr create --base "$BASE_BRANCH" --head "$BRANCH_NAME" --title "$ISSUE_TITLE" --body-file pr-body.md 2>&1); then
+            if ! PR_URL=$(gh pr create --base "$BASE_BRANCH" --head "$BRANCH_NAME" --title "$ISSUE_TITLE" --body-file pr-body.md $DRAFT_FLAG 2>&1); then
               echo "::error::gh pr create failed: ${PR_URL}"
               {
                 echo "Branch \`${BRANCH_NAME}\` was pushed, but the Pull Request could not be created:"
@@ -109,4 +167,8 @@ jobs:
             fi
           fi
 
+          if [ -n "$DRAFT_FLAG" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Claude Code stopped before finishing. The work committed so far is in a draft Pull Request: ${PR_URL}"
+            exit 1
+          fi
           gh issue comment "$ISSUE_NUMBER" --body "Pull Request opened for review: ${PR_URL}"
