@@ -26,7 +26,7 @@ export default function Home({ posts }) {
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
           <div className="flex flex-col items-center justify-between">
-            <Logo />
+            <Logo className="h-auto max-w-full" />
           </div>
           <p className="text-lg leading-7 text-rose-900 dark:text-gray-400">{description}</p>
         </div>

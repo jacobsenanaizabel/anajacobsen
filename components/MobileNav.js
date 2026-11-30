@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
-import LanguageSwitcher from './LanguageSwitcher'
 import { useTranslation } from '@/lib/i18n'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
@@ -110,7 +109,6 @@ const MobileNav = () => {
               </Link>
             </div>
           ))}
-          <LanguageSwitcher className="flex-wrap px-12 py-4" onNavigate={() => setNavShow(false)} />
         </nav>
       </div>
     </div>

@@ -49,7 +49,7 @@ const LayoutWrapper = ({ children }) => {
                 </Link>
               ))}
             </nav>
-            <LanguageSwitcher className="ml-2 hidden sm:flex" />
+            <LanguageSwitcher className="ml-2" />
             <ThemeSwitch />
             <MobileNav />
           </div>
