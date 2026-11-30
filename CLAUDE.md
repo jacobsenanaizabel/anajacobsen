@@ -13,7 +13,7 @@ This project is independent from the `glintt` monorepo above it. The parent `CLA
 - Next.js 16 (Pages Router, Turbopack), React 19
 - Tailwind CSS 4 (theme still in `tailwind.config.js`, loaded via `@config`)
 - MDX via `mdx-bundler` + remark/rehype plugins
-- Node.js >= 20.9, package manager **npm** (there is a `package-lock.json`)
+- Node.js 22 (`.nvmrc`, `engines` in `package.json`), package manager **npm** (there is a `package-lock.json`)
 
 ## Commands
 
