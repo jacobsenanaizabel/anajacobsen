@@ -48,3 +48,31 @@ input:-webkit-autofill:focus {
     background-color 600000s 0s,
     color 600000s 0s;
 }
+
+/* Accessibility: visible focus (rose-900 on light, rose-400 on dark, >= 3:1) */
+:focus-visible {
+  outline: 2px solid #881337;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #fb7185;
+}
+
+/* The peach gradient is the light theme; dark mode uses a dark background */
+.dark .light-theme-2 {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

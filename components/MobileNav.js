@@ -1,34 +1,62 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
 
+const FOCUSABLE = 'a[href], button:not([disabled])'
+
 const MobileNav = () => {
   const [navShow, setNavShow] = useState(false)
+  const toggleRef = useRef(null)
+  const menuRef = useRef(null)
 
-  const onToggleNav = () => {
-    setNavShow((status) => {
-      if (status) {
-        document.body.style.overflow = 'auto'
-      } else {
-        // Prevent scrolling
-        document.body.style.overflow = 'hidden'
-      }
-      return !status
-    })
+  const closeNav = () => {
+    setNavShow(false)
+    toggleRef.current?.focus()
   }
+
+  useEffect(() => {
+    document.body.style.overflow = navShow ? 'hidden' : 'auto'
+    if (!navShow) return undefined
+
+    menuRef.current?.querySelector(FOCUSABLE)?.focus()
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeNav()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const items = menuRef.current.querySelectorAll(FOCUSABLE)
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [navShow])
 
   return (
     <div className="sm:hidden">
       <button
+        ref={toggleRef}
         type="button"
         className="mr-1 ml-1 h-8 w-8 rounded-sm py-1"
-        aria-label="Toggle Menu"
-        onClick={onToggleNav}
+        aria-label="Open menu"
+        aria-expanded={navShow}
+        aria-controls="mobile-menu"
+        onClick={() => setNavShow(true)}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
+          aria-hidden="true"
           className="text-gray-900 dark:text-gray-100"
         >
           <path
@@ -39,21 +67,24 @@ const MobileNav = () => {
         </svg>
       </button>
       <div
-        className={`fixed top-0 left-0 z-10 h-full w-full bg-gray-200 opacity-95 duration-300 ease-in-out dark:bg-gray-800 ${
-          navShow ? 'translate-x-0' : 'translate-x-full'
+        id="mobile-menu"
+        ref={menuRef}
+        className={`fixed top-0 left-0 z-10 h-full w-full bg-gray-200 duration-300 ease-in-out dark:bg-gray-800 ${
+          navShow ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
       >
         <div className="flex justify-end">
           <button
             type="button"
             className="mt-11 mr-5 h-8 w-8 rounded-sm"
-            aria-label="Toggle Menu"
-            onClick={onToggleNav}
+            aria-label="Close menu"
+            onClick={closeNav}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 20 20"
               fill="currentColor"
+              aria-hidden="true"
               className="text-gray-900 dark:text-gray-100"
             >
               <path
@@ -64,13 +95,13 @@ const MobileNav = () => {
             </svg>
           </button>
         </div>
-        <nav className="fixed mt-8 h-full">
+        <nav aria-label="Mobile" className="fixed mt-8 h-full">
           {headerNavLinks.map((link) => (
             <div key={link.title} className="px-12 py-4">
               <Link
                 href={link.href}
                 className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
-                onClick={onToggleNav}
+                onClick={() => setNavShow(false)}
               >
                 {link.title}
               </Link>

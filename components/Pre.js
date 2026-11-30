@@ -2,16 +2,8 @@ import { useState, useRef } from 'react'
 
 const Pre = (props) => {
   const textInput = useRef(null)
-  const [hovered, setHovered] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const onEnter = () => {
-    setHovered(true)
-  }
-  const onExit = () => {
-    setHovered(false)
-    setCopied(false)
-  }
   const onCopy = () => {
     setCopied(true)
     navigator.clipboard.writeText(textInput.current.textContent)
@@ -21,47 +13,44 @@ const Pre = (props) => {
   }
 
   return (
-    <div ref={textInput} onMouseEnter={onEnter} onMouseLeave={onExit} className="relative">
-      {hovered && (
-        <button
-          aria-label="Copy code"
-          type="button"
-          className={`absolute top-2 right-2 h-8 w-8 rounded-sm border-2 bg-gray-700 p-1 dark:bg-gray-800 ${
-            copied
-              ? 'border-green-400 focus:border-green-400 focus:outline-hidden'
-              : 'border-gray-300'
-          }`}
-          onClick={onCopy}
+    <div ref={textInput} className="group relative">
+      <button
+        aria-label="Copy code"
+        type="button"
+        className={`absolute top-2 right-2 h-8 w-8 rounded-sm border-2 bg-gray-700 p-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 dark:bg-gray-800 ${
+          copied ? 'border-green-400' : 'border-gray-300'
+        }`}
+        onClick={onCopy}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          aria-hidden="true"
+          className={copied ? 'text-green-400' : 'text-gray-300'}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            fill="none"
-            className={copied ? 'text-green-400' : 'text-gray-300'}
-          >
-            {copied ? (
-              <>
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                />
-              </>
-            ) : (
-              <>
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                />
-              </>
-            )}
-          </svg>
-        </button>
-      )}
+          {copied ? (
+            <>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+              />
+            </>
+          ) : (
+            <>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
+            </>
+          )}
+        </svg>
+      </button>
 
       <pre>{props.children}</pre>
     </div>
