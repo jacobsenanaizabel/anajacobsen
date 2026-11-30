@@ -2,10 +2,27 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 import siteMetadata from '@/data/siteMetadata'
 
+const ogLocales = { en: 'en_US', es: 'es_ES', pt: 'pt_BR', it: 'it_IT' }
+
 const CommonSEO = ({ title, description, ogType, ogImage, twImage, canonicalUrl }) => {
   const router = useRouter()
+  const { locale = 'en', locales = [], defaultLocale = 'en' } = router
+  // router.asPath has no locale prefix; strip query/hash
+  const cleanPath = router.asPath.split(/[?#]/)[0].replace(/\/$/, '')
+  const localizedUrl = (l) =>
+    `${siteMetadata.siteUrl}${l === defaultLocale ? '' : `/${l}`}${cleanPath}`
   return (
     <Head>
+      <meta property="og:locale" content={ogLocales[locale] || ogLocales.en} />
+      {locales.map((l) => (
+        <link rel="alternate" hrefLang={l} href={localizedUrl(l)} key={`hreflang-${l}`} />
+      ))}
+      <link
+        rel="alternate"
+        hrefLang="x-default"
+        href={localizedUrl(defaultLocale)}
+        key="hreflang-x"
+      />
       <title>{title}</title>
       <meta name="robots" content="follow, index" />
       <meta name="description" content={description} />

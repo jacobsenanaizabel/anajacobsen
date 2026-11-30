@@ -6,8 +6,8 @@ import { getAllTags } from '@/lib/tags'
 import kebabCase from '@/lib/utils/kebabCase'
 import { useTranslation } from '@/lib/i18n'
 
-export async function getStaticProps() {
-  const tags = await getAllTags('blog')
+export async function getStaticProps({ locale }) {
+  const tags = await getAllTags('blog', locale)
 
   return { props: { tags } }
 }

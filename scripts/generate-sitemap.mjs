@@ -4,6 +4,8 @@ import matter from 'gray-matter'
 import prettier from 'prettier'
 import siteMetadata from '../data/siteMetadata.js'
 
+const locales = ['en', 'es', 'pt', 'it']
+
 ;(async () => {
   const prettierConfig = await prettier.resolveConfig('./prettier.config.js')
   const pages = await globby([
@@ -23,6 +25,10 @@ import siteMetadata from '../data/siteMetadata.js'
             ${pages
               .map((page) => {
                 // Exclude drafts from the sitemap
+                // Translated sources (slug.<locale>.md) are not separate entries
+                if (/\.(en|es|pt|it)\.mdx?$/.test(page)) {
+                  return
+                }
                 if (page.search('.md') >= 1 && fs.existsSync(page)) {
                   const source = fs.readFileSync(page, 'utf8')
                   const fm = matter(source)
@@ -47,11 +53,15 @@ import siteMetadata from '../data/siteMetadata.js'
                 if (page.search('pages/404.') > -1 || page.search(`pages/blog/[...slug].`) > -1) {
                   return
                 }
-                return `
+                return locales
+                  .map(
+                    (l) => `
                         <url>
-                            <loc>${siteMetadata.siteUrl}${route}</loc>
+                            <loc>${siteMetadata.siteUrl}${l === 'en' ? '' : `/${l}`}${route}</loc>
                         </url>
                     `
+                  )
+                  .join('')
               })
               .join('')}
         </urlset>

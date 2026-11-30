@@ -47,6 +47,8 @@ data/blog/*.mdx ──► lib/mdx.js ──► pages/ (getStaticProps) ──►
 3. **Rendering** – `components/MDXComponents.js` turns the compiled code into React. It picks the layout named in front matter from a fixed map (`PostLayout`, `PostSimple`, `ListLayout`, `AuthorLayout`) and maps MDX elements to custom components (`a` → `Link`, `pre` → `Pre` with copy button, `Image`, `TOCInline`).
 4. **After build** – `scripts/generate-sitemap.mjs` writes `public/sitemap.xml`; RSS feeds are written during `getStaticProps`.
 
+**Translations** – `slug.<locale>.md(x)` files sit next to the English file. `getAllFilesFrontMatter(folder, locale)` and `getFileBySlug(type, slug, locale)` (`lib/mdx.js`) use the translation when it exists, otherwise English (`frontMatter.isFallback = true`, which shows the `post.fallbackNotice` banner in `pages/blog/[...slug].js`). `getFiles()` and `lib/tags.js` ignore translation files. `components/SEO.js` emits `hreflang` links (en, es, pt, it, `x-default`) and `og:locale`; the sitemap lists every locale URL and skips translation files.
+
 To add a new layout: create it in `layouts/` **and** register it in the `layouts` map in `components/MDXComponents.js`.
 
 ## Styling

@@ -55,5 +55,6 @@
   "about.seo": "Chi sono - {name}",
   "underConstruction": "In costruzione",
   "roadworkAlt": "cartello lavori in corso",
-  "tagsLabel": "Tag"
+  "tagsLabel": "Tag",
+  "post.fallbackNotice": "Questo articolo non è ancora disponibile nella tua lingua. Viene mostrata la versione inglese."
 }

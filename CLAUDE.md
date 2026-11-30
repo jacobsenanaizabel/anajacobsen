@@ -82,6 +82,14 @@ There is no test suite. The build is the main safety net, because it prerenders 
 - Conventional commit messages: `feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`.
 - The husky pre-commit hook runs lint-staged (ESLint + Prettier). Do not bypass it with `--no-verify`.
 
+## Translations
+
+- Posts: add `slug.<locale>.md(x)` next to the English `slug.md(x)` (locales: `pt`, `es`, `it`). The English file is required. Do not use locale folders.
+- Translate `title`, `summary` and the body; keep `date`, `tags` and `draft` consistent with the English file.
+- Without a translation the English post is shown in that locale with a translated fallback notice (`post.fallbackNotice`).
+- Translated files are never separate posts, slugs, tags or sitemap entries. RSS stays English.
+- UI strings live in `data/locales/*.json`; run `node scripts/check-locales.mjs` after editing them.
+
 ## Known issues
 
 - The home page logo (`data/logo2.svg`, fixed `width="500"`) overflows on narrow mobile screens.
