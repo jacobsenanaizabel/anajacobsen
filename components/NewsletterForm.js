@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react'
 
 import siteMetadata from '@/data/siteMetadata'
+import { useTranslation } from '@/lib/i18n'
 
-const NewsletterForm = ({ title = 'Subscribe to the newsletter' }) => {
+const NewsletterForm = ({ title }) => {
+  const { t } = useTranslation()
+  title = title || t('newsletter.title')
   const inputEl = useRef(null)
   const [error, setError] = useState(false)
   const [message, setMessage] = useState('')
@@ -24,14 +27,14 @@ const NewsletterForm = ({ title = 'Subscribe to the newsletter' }) => {
     const { error } = await res.json()
     if (error) {
       setError(true)
-      setMessage('Your e-mail address is invalid or you are already subscribed!')
+      setMessage(t('newsletter.invalid'))
       return
     }
 
     inputEl.current.value = ''
     setError(false)
     setSubscribed(true)
-    setMessage('Successfully! 🎉 You are now subscribed.')
+    setMessage(t('newsletter.success'))
   }
 
   return (
@@ -40,14 +43,16 @@ const NewsletterForm = ({ title = 'Subscribe to the newsletter' }) => {
       <form className="flex flex-col sm:flex-row" onSubmit={subscribe}>
         <div>
           <label className="sr-only" htmlFor="email-input">
-            Email address
+            {t('newsletter.emailLabel')}
           </label>
           <input
             autoComplete="email"
             className="w-72 rounded-md px-4 focus:border-transparent focus:ring-2 focus:ring-primary-600 focus:outline-hidden dark:bg-black"
             id="email-input"
             name="email"
-            placeholder={subscribed ? "You're subscribed !  🎉" : 'Enter your email'}
+            placeholder={
+              subscribed ? t('newsletter.subscribedPlaceholder') : t('newsletter.placeholder')
+            }
             ref={inputEl}
             required
             type="email"
@@ -62,7 +67,7 @@ const NewsletterForm = ({ title = 'Subscribe to the newsletter' }) => {
             type="submit"
             disabled={subscribed}
           >
-            {subscribed ? 'Thank you!' : 'Sign up'}
+            {subscribed ? t('newsletter.thanks') : t('newsletter.signUp')}
           </button>
         </div>
       </form>

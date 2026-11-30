@@ -54,6 +54,11 @@ const securityHeaders = [
 
 module.exports = withBundleAnalyzer({
   reactStrictMode: true,
+  i18n: {
+    locales: ['en', 'es', 'pt', 'it'],
+    defaultLocale: 'en',
+    localeDetection: false,
+  },
   pageExtensions: ['js', 'jsx', 'md', 'mdx'],
   async headers() {
     return [

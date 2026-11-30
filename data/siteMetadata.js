@@ -3,6 +3,12 @@ const siteMetadata = {
   author: 'Ana Jacobsen',
   headerTitle: 'Ana Jacobsen ',
   description: 'About life, the tech, and Everything',
+  descriptions: {
+    en: 'About life, the tech, and Everything',
+    es: 'Sobre la vida, la tecnología y todo lo demás',
+    pt: 'Sobre a vida, a tecnologia e tudo mais',
+    it: 'Sulla vita, la tecnologia e tutto il resto',
+  },
   language: 'en-us',
   theme: 'light', // system, dark or light
   siteUrl: 'https://tailwind-nextjs-starter-blog.vercel.app',

@@ -6,15 +6,18 @@ import SectionContainer from './SectionContainer'
 import Footer from './Footer'
 import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useTranslation } from '@/lib/i18n'
 
 const LayoutWrapper = ({ children }) => {
+  const { t } = useTranslation()
   return (
     <SectionContainer>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-rose-900"
       >
-        Skip to content
+        {t('skipToContent')}
       </a>
       <div className="flex h-screen flex-col justify-between">
         <header className="flex items-center justify-between">
@@ -35,17 +38,18 @@ const LayoutWrapper = ({ children }) => {
             </Link>
           </div>
           <div className="flex items-center text-base leading-5">
-            <nav aria-label="Main" className="hidden sm:block">
+            <nav aria-label={t('mainNav')} className="hidden sm:block">
               {headerNavLinks.map((link) => (
                 <Link
-                  key={link.title}
+                  key={link.titleKey}
                   href={link.href}
                   className="p-1 font-medium text-rose-900 sm:p-4 dark:text-gray-100"
                 >
-                  {link.title}
+                  {t(link.titleKey)}
                 </Link>
               ))}
             </nav>
+            <LanguageSwitcher className="ml-2 hidden sm:flex" />
             <ThemeSwitch />
             <MobileNav />
           </div>

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useTranslation } from '@/lib/i18n'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
 const MobileNav = () => {
+  const { t } = useTranslation()
   const [navShow, setNavShow] = useState(false)
   const toggleRef = useRef(null)
   const menuRef = useRef(null)
@@ -47,7 +50,7 @@ const MobileNav = () => {
         ref={toggleRef}
         type="button"
         className="mr-1 ml-1 h-8 w-8 rounded-sm py-1"
-        aria-label="Open menu"
+        aria-label={t('openMenu')}
         aria-expanded={navShow}
         aria-controls="mobile-menu"
         onClick={() => setNavShow(true)}
@@ -77,7 +80,7 @@ const MobileNav = () => {
           <button
             type="button"
             className="mt-11 mr-5 h-8 w-8 rounded-sm"
-            aria-label="Close menu"
+            aria-label={t('closeMenu')}
             onClick={closeNav}
           >
             <svg
@@ -95,18 +98,19 @@ const MobileNav = () => {
             </svg>
           </button>
         </div>
-        <nav aria-label="Mobile" className="fixed mt-8 h-full">
+        <nav aria-label={t('mobileNav')} className="fixed mt-8 h-full">
           {headerNavLinks.map((link) => (
-            <div key={link.title} className="px-12 py-4">
+            <div key={link.titleKey} className="px-12 py-4">
               <Link
                 href={link.href}
                 className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
                 onClick={() => setNavShow(false)}
               >
-                {link.title}
+                {t(link.titleKey)}
               </Link>
             </div>
           ))}
+          <LanguageSwitcher className="flex-wrap px-12 py-4" onNavigate={() => setNavShow(false)} />
         </nav>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react'
+import { useTranslation } from '@/lib/i18n'
 
 const Pre = (props) => {
+  const { t } = useTranslation()
   const textInput = useRef(null)
   const [copied, setCopied] = useState(false)
 
@@ -15,7 +17,7 @@ const Pre = (props) => {
   return (
     <div ref={textInput} className="group relative">
       <button
-        aria-label="Copy code"
+        aria-label={t('copyCode')}
         type="button"
         className={`absolute top-2 right-2 h-8 w-8 rounded-sm border-2 bg-gray-700 p-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 dark:bg-gray-800 ${
           copied ? 'border-green-400' : 'border-gray-300'

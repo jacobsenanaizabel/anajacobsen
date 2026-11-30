@@ -7,6 +7,7 @@ import formatDate from '@/lib/utils/formatDate'
 import Logo from '@/data/logo2.svg'
 
 import NewsletterForm from '@/components/NewsletterForm'
+import { useTranslation } from '@/lib/i18n'
 
 const MAX_DISPLAY = 5
 
@@ -17,20 +18,20 @@ export async function getStaticProps() {
 }
 
 export default function Home({ posts }) {
+  const { t, locale } = useTranslation()
+  const description = siteMetadata.descriptions[locale]
   return (
     <>
-      <PageSEO title={siteMetadata.title} description={siteMetadata.description} />
+      <PageSEO title={siteMetadata.title} description={description} />
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
           <div className="flex flex-col items-center justify-between">
             <Logo />
           </div>
-          <p className="text-lg leading-7 text-rose-900 dark:text-gray-400">
-            {siteMetadata.description}
-          </p>
+          <p className="text-lg leading-7 text-rose-900 dark:text-gray-400">{description}</p>
         </div>
         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!posts.length && 'No posts found.'}
+          {!posts.length && t('noPosts')}
           {posts.slice(0, MAX_DISPLAY).map((frontMatter) => {
             const { slug, date, title, summary, tags } = frontMatter
             return (
@@ -38,9 +39,9 @@ export default function Home({ posts }) {
                 <article>
                   <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
                     <dl>
-                      <dt className="sr-only">Published on</dt>
+                      <dt className="sr-only">{t('publishedOn')}</dt>
                       <dd className="text-base leading-6 font-medium text-gray-800 dark:text-gray-400">
-                        <time dateTime={date}>{formatDate(date)}</time>
+                        <time dateTime={date}>{formatDate(date, locale)}</time>
                       </dd>
                     </dl>
                     <div className="space-y-5 xl:col-span-3">
@@ -68,9 +69,9 @@ export default function Home({ posts }) {
                         <Link
                           href={`/blog/${slug}`}
                           className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
-                          aria-label={`Read "${title}"`}
+                          aria-label={t('readPost', { title })}
                         >
-                          Read more &rarr;
+                          {t('readMore')}
                         </Link>
                       </div>
                     </div>
@@ -87,9 +88,9 @@ export default function Home({ posts }) {
           <Link
             href="/blog"
             className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
-            aria-label="all posts"
+            aria-label={t('allPostsAria')}
           >
-            All Posts &rarr;
+            {t('allPostsLink')}
           </Link>
         </div>
       )}

@@ -2,18 +2,23 @@ import siteMetadata from '@/data/siteMetadata'
 import projectsData from '@/data/projectsData'
 import Card from '@/components/Card'
 import { PageSEO } from '@/components/SEO'
+import { useTranslation } from '@/lib/i18n'
 
 export default function Projects() {
+  const { t, locale } = useTranslation()
   return (
     <>
-      <PageSEO title={`Projects - ${siteMetadata.author}`} description={siteMetadata.description} />
+      <PageSEO
+        title={`${t('nav.projects')} - ${siteMetadata.author}`}
+        description={siteMetadata.descriptions[locale]}
+      />
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
           <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            Projects
+            {t('nav.projects')}
           </h1>
           <p className="text-lg leading-7 text-gray-800 dark:text-gray-400">
-            Showcase your projects with a hero image (16 x 9)
+            {t('projects.description')}
           </p>
         </div>
         <div className="container py-12">
