@@ -56,5 +56,9 @@
   "underConstruction": "Em construção",
   "roadworkAlt": "placa de obras",
   "tagsLabel": "Tags",
-  "post.fallbackNotice": "Esta publicação ainda não está disponível no seu idioma. Mostrando a versão em inglês."
+  "post.fallbackNotice": "Esta publicação ainda não está disponível no seu idioma. Mostrando a versão em inglês.",
+  "catScene.label": "Campo ilustrado: um gato tuxedo preto e branco dorme enroladinho e um gato creme com pontas marrons e olhos azuis está sentado numa tecla Esc gigante",
+  "catScene.hint": "Mexa o mouse. Passe o mouse ou toque num gato para fazer carinho.",
+  "catScene.petTuxedo": "Fazer carinho no gato tuxedo que está dormindo",
+  "catScene.petCream": "Fazer carinho no gato creme"
 }

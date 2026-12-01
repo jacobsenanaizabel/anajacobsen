@@ -64,6 +64,183 @@ input:-webkit-autofill:focus {
   background-image: none;
 }
 
+/* Home page cat scene (components/CatScene.js). Only transform and opacity are animated. */
+.cat-scene svg * {
+  transform-box: fill-box;
+}
+
+.cat-scene__sway-a,
+.cat-scene__sway-b {
+  transform-origin: 50% 100%;
+  animation: cat-scene-sway 5s ease-in-out infinite alternate;
+}
+
+.cat-scene__sway-b {
+  animation-duration: 3.6s;
+  animation-direction: alternate-reverse;
+}
+
+.cat-scene__tail {
+  transform-origin: 0% 100%;
+  animation: cat-scene-tail 2.8s ease-in-out infinite alternate;
+}
+
+.cat-scene__tail-flick {
+  transform-origin: 0% 50%;
+  animation: cat-scene-flick 4s ease-in-out infinite alternate;
+}
+
+.cat-scene__breathe {
+  transform-origin: 50% 100%;
+  animation: cat-scene-breathe 3.2s ease-in-out infinite;
+}
+
+.cat-scene__ear {
+  transform-origin: 50% 100%;
+  animation: cat-scene-ear 7s infinite;
+}
+
+.cat-scene__blink {
+  transform-origin: 50% 50%;
+  animation: cat-scene-blink 5s infinite;
+}
+
+.cat-scene__zzz {
+  animation: cat-scene-zzz 3s ease-out infinite;
+}
+
+.cat-scene__stars {
+  animation: cat-scene-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.cat-scene__purr {
+  animation: cat-scene-purr 0.14s linear infinite;
+}
+
+.cat-scene__hop {
+  animation: cat-scene-hop 0.5s ease-out;
+}
+
+.cat-scene__heart {
+  opacity: 0;
+  animation: cat-scene-heart 1.5s ease-out forwards;
+}
+
+.cat-scene__pop {
+  animation: cat-scene-pop 1.4s ease-out forwards;
+}
+
+@keyframes cat-scene-sway {
+  from {
+    transform: skewX(-2deg);
+  }
+  to {
+    transform: skewX(3deg);
+  }
+}
+
+@keyframes cat-scene-tail {
+  to {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes cat-scene-flick {
+  to {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes cat-scene-breathe {
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes cat-scene-ear {
+  0%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  93% {
+    transform: rotate(-14deg);
+  }
+  96% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes cat-scene-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes cat-scene-zzz {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(10px, -22px);
+  }
+}
+
+@keyframes cat-scene-twinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes cat-scene-purr {
+  25% {
+    transform: translateX(0.5px);
+  }
+  75% {
+    transform: translateX(-0.5px);
+  }
+}
+
+@keyframes cat-scene-hop {
+  40% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cat-scene-heart {
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -26px;
+  }
+}
+
+@keyframes cat-scene-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -74,5 +251,10 @@ input:-webkit-autofill:focus {
   ::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  /* The cat scene loops forever: stop it instead of running it at 0.01ms */
+  .cat-scene * {
+    animation: none !important;
   }
 }

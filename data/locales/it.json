@@ -56,5 +56,9 @@
   "underConstruction": "In costruzione",
   "roadworkAlt": "cartello lavori in corso",
   "tagsLabel": "Tag",
-  "post.fallbackNotice": "Questo articolo non è ancora disponibile nella tua lingua. Viene mostrata la versione inglese."
+  "post.fallbackNotice": "Questo articolo non è ancora disponibile nella tua lingua. Viene mostrata la versione inglese.",
+  "catScene.label": "Prato illustrato: un gatto tuxedo bianco e nero dorme acciambellato e un gatto crema con le punte marroni e gli occhi azzurri è seduto su un tasto Esc gigante",
+  "catScene.hint": "Muovi il mouse. Accarezza o tocca un gatto per coccolarlo.",
+  "catScene.petTuxedo": "Accarezza il gatto tuxedo che dorme",
+  "catScene.petCream": "Accarezza il gatto crema"
 }

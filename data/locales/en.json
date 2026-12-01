@@ -56,5 +56,9 @@
   "underConstruction": "Under Construction",
   "roadworkAlt": "roadwork sign",
   "tagsLabel": "Tags",
-  "post.fallbackNotice": "This post is not available in your language yet. Showing the English version."
+  "post.fallbackNotice": "This post is not available in your language yet. Showing the English version.",
+  "catScene.label": "Illustrated meadow: a black-and-white tuxedo cat sleeps curled up and a cream cat with brown points and blue eyes sits on a giant Esc key",
+  "catScene.hint": "Move your mouse around. Stroke or tap a cat to pet it.",
+  "catScene.petTuxedo": "Pet the sleeping tuxedo cat",
+  "catScene.petCream": "Pet the cream cat"
 }

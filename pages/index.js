@@ -6,6 +6,7 @@ import { getAllFilesFrontMatter } from '@/lib/mdx'
 import formatDate from '@/lib/utils/formatDate'
 import Logo from '@/data/logo2.svg'
 
+import CatScene from '@/components/CatScene'
 import NewsletterForm from '@/components/NewsletterForm'
 import { useTranslation } from '@/lib/i18n'
 
@@ -29,6 +30,7 @@ export default function Home({ posts }) {
             <Logo className="h-auto max-w-full" />
           </div>
           <p className="text-lg leading-7 text-rose-900 dark:text-gray-400">{description}</p>
+          <CatScene />
         </div>
         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
           {!posts.length && t('noPosts')}
