@@ -56,5 +56,9 @@
   "underConstruction": "En construcción",
   "roadworkAlt": "señal de obras",
   "tagsLabel": "Etiquetas",
-  "post.fallbackNotice": "Esta publicación aún no está disponible en tu idioma. Se muestra la versión en inglés."
+  "post.fallbackNotice": "Esta publicación aún no está disponible en tu idioma. Se muestra la versión en inglés.",
+  "catScene.label": "Prado ilustrado: un gato esmoquin blanco y negro duerme hecho un ovillo y un gato crema con puntas marrones y ojos azules está sentado sobre una tecla Esc gigante",
+  "catScene.hint": "Mueve el ratón. Acaricia o toca un gato para mimarlo.",
+  "catScene.petTuxedo": "Acariciar al gato esmoquin que está durmiendo",
+  "catScene.petCream": "Acariciar al gato crema"
 }
