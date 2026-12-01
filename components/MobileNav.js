@@ -17,7 +17,7 @@ const MobileNav = () => {
   }
 
   useEffect(() => {
-    document.body.style.overflow = navShow ? 'hidden' : 'auto'
+    document.body.style.overflow = navShow ? 'hidden' : ''
     if (!navShow) return undefined
 
     menuRef.current?.querySelector(FOCUSABLE)?.focus()

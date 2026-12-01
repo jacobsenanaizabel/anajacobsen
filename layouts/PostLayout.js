@@ -102,7 +102,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
               <div className="divide-gray-200 text-sm leading-5 font-medium xl:col-start-1 xl:row-start-2 xl:divide-y dark:divide-gray-700">
                 {tags && (
                   <div className="py-4 xl:py-8">
-                    <h2 className="text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
+                    <h2 className="font-mono text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
                       {t('tagsLabel')}
                     </h2>
                     <div className="flex flex-wrap">
@@ -116,7 +116,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                   <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
                     {prev && (
                       <div>
-                        <h2 className="text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
+                        <h2 className="font-mono text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
                           {t('previousArticle')}
                         </h2>
                         <div className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400">
@@ -126,7 +126,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                     )}
                     {next && (
                       <div>
-                        <h2 className="text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
+                        <h2 className="font-mono text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
                           {t('nextArticle')}
                         </h2>
                         <div className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400">

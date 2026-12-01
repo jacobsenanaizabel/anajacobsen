@@ -10,15 +10,15 @@ const siteMetadata = {
     it: 'Sulla vita, la tecnologia e tutto il resto',
   },
   language: 'en-us',
-  theme: 'light', // system, dark or light
+  theme: 'light',
   siteUrl: 'https://tailwind-nextjs-starter-blog.vercel.app',
-  siteRepo: 'https://github.com/jacobsenanaizabel/blog-nextjs',
+  siteRepo: 'https://github.com/jacobsenanaizabel/anajacobsen',
   siteLogo: '/static/images/logo.png',
   image: '/static/images/avatar.png',
   socialBanner: '/static/images/twitter-card.png',
   email: 'address@yoursite.com',
-  github: 'https://github.com',
-  linkedin: 'https://www.linkedin.com',
+  github: 'https://github.com/jacobsenanaizabel',
+  linkedin: 'https://www.linkedin.com/in/ana-izabel-jacobsen/',
   locale: 'en-US',
   analytics: {
     // If you want to use an analytics provider you have to add it to the
@@ -42,8 +42,6 @@ const siteMetadata = {
     // https://vercel.com/docs/environment-variables
     provider: 'giscus', // supported providers: giscus, utterances, disqus
     giscusConfig: {
-      // Visit the link below, and follow the steps in the 'configuration' section
-      // https://giscus.app/
       repo: process.env.NEXT_PUBLIC_GISCUS_REPO,
       repositoryId: process.env.NEXT_PUBLIC_GISCUS_REPOSITORY_ID,
       category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY,
@@ -67,8 +65,6 @@ const siteMetadata = {
       themeURL: '',
     },
     utterancesConfig: {
-      // Visit the link below, and follow the steps in the 'configuration' section
-      // https://utteranc.es/
       repo: process.env.NEXT_PUBLIC_UTTERANCES_REPO,
       issueTerm: '', // supported options: pathname, url, title
       label: '', // label (optional): Comment 💬
@@ -79,7 +75,6 @@ const siteMetadata = {
       darkTheme: '',
     },
     disqusConfig: {
-      // https://help.disqus.com/en/articles/1717111-what-s-a-shortname
       shortname: process.env.NEXT_PUBLIC_DISQUS_SHORTNAME,
     },
   },

@@ -5,26 +5,39 @@ const LanguageSwitcher = ({ className = '' }) => {
   const router = useRouter()
   const { t } = useTranslation()
 
-  const onChange = (e) => {
+  const changeLocale = (locale) => {
+    if (locale === router.locale) return
     // English is the default; another language only when the reader picks it
-    void router.push(router.asPath, router.asPath, { locale: e.target.value, scroll: false })
+    void router.push(router.asPath, router.asPath, { locale, scroll: false })
   }
 
   return (
-    <label className={`flex items-center ${className}`}>
-      <span className="sr-only">{t('language')}</span>
-      <select
-        value={router.locale}
-        onChange={onChange}
-        className="cursor-pointer rounded-sm border border-rose-900/30 bg-transparent py-1 pr-7 pl-2 text-sm text-rose-900 focus-visible:ring-2 focus-visible:ring-rose-900 focus-visible:outline-hidden dark:border-gray-600 dark:text-gray-100 dark:focus-visible:ring-rose-400 [&>option]:text-gray-900"
-      >
-        {languages.map(({ code, name }) => (
-          <option key={code} value={code} lang={code}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <fieldset
+      className={`flex items-center gap-0.5 rounded-full bg-white/80 p-1 shadow-xs dark:bg-gray-800 ${className}`}
+    >
+      <legend className="sr-only">{t('language')}</legend>
+      {languages.map(({ code, name }) => {
+        const active = code === router.locale
+        return (
+          <button
+            key={code}
+            type="button"
+            lang={code}
+            title={name}
+            aria-label={name}
+            aria-pressed={active}
+            onClick={() => changeLocale(code)}
+            className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-semibold tracking-wide uppercase transition-colors focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:outline-hidden dark:focus-visible:ring-gray-100 ${
+              active
+                ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
+                : 'text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white'
+            }`}
+          >
+            {code}
+          </button>
+        )
+      })}
+    </fieldset>
   )
 }
 

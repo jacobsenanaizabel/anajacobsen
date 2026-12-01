@@ -1,16 +1,14 @@
 import Link from '@/components/Link'
 import { PageSEO } from '@/components/SEO'
-import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import formatDate from '@/lib/utils/formatDate'
-import Logo from '@/data/logo2.svg'
+import PostCard from '@/components/PostCard'
+import Supervisors from '@/components/Supervisors'
 
-import CatScene from '@/components/CatScene'
-import NewsletterForm from '@/components/NewsletterForm'
+import CatScene, { SCENE_HEIGHT } from '@/components/CatScene'
 import { useTranslation } from '@/lib/i18n'
 
-const MAX_DISPLAY = 5
+const MAX_DISPLAY = 3
 
 export async function getStaticProps({ locale }) {
   const posts = await getAllFilesFrontMatter('blog', locale)
@@ -20,87 +18,75 @@ export async function getStaticProps({ locale }) {
 
 export default function Home({ posts }) {
   const { t, locale } = useTranslation()
-  const description = siteMetadata.descriptions[locale]
   return (
     <>
-      <PageSEO title={siteMetadata.title} description={description} />
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <div className="flex flex-col items-center justify-between">
-            <Logo className="h-auto max-w-full" />
+      <PageSEO title={siteMetadata.title} description={siteMetadata.descriptions[locale]} />
+      {/* Hero: text on top, the cat scene as the full-width ground right below it */}
+      <div>
+        {/* Above the scene, so the button stays clickable where the sky slides under it */}
+        <section className="relative z-10 max-w-2xl pt-10 pb-6 sm:pt-14">
+          <p className="font-mono text-[11px] tracking-[0.15em] text-gray-600 uppercase dark:text-gray-400">
+            <span className="dark:hidden">{t('home.dawn')}</span>
+            <span className="hidden dark:inline">{t('home.night')}</span>
+            {' · '}
+            {t('home.hint')}
+          </p>
+          <h1 className="mt-4 font-serif text-5xl leading-[1.05] tracking-tight text-gray-900 sm:text-7xl dark:text-gray-100">
+            {t('home.title')}{' '}
+            <em className="block text-moss-800 dark:text-moss-300">
+              {t('home.titleHighlight')}
+              {/* Thin caret sized to the cap height of the serif, slanted like the italic */}
+              <span
+                aria-hidden="true"
+                className="typing-caret ml-[0.12em] inline-block h-[0.68em] w-[0.05em] min-w-0.5 -skew-x-12 bg-current align-baseline"
+              />
+            </em>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-7 text-gray-700 dark:text-gray-300">
+            {t('home.intro')}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/blog"
+              className="rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
+            >
+              {t('home.readBlog')}
+            </Link>
           </div>
-          <p className="text-lg leading-7 text-rose-900 dark:text-gray-400">{description}</p>
+        </section>
+        {/* Pulled up by most of its open sky, so the grass starts just below the button */}
+        <div style={{ marginTop: `calc(${SCENE_HEIGHT} * -0.3)` }}>
           <CatScene />
         </div>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!posts.length && t('noPosts')}
-          {posts.slice(0, MAX_DISPLAY).map((frontMatter) => {
-            const { slug, date, title, summary, tags } = frontMatter
-            return (
-              <li key={slug} className="py-12">
-                <article>
-                  <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                    <dl>
-                      <dt className="sr-only">{t('publishedOn')}</dt>
-                      <dd className="text-base leading-6 font-medium text-gray-800 dark:text-gray-400">
-                        <time dateTime={date}>{formatDate(date, locale)}</time>
-                      </dd>
-                    </dl>
-                    <div className="space-y-5 xl:col-span-3">
-                      <div className="space-y-6">
-                        <div>
-                          <h2 className="text-2xl leading-8 font-bold tracking-tight">
-                            <Link
-                              href={`/blog/${slug}`}
-                              className="text-gray-900 dark:text-gray-100"
-                            >
-                              {title}
-                            </Link>
-                          </h2>
-                          <div className="flex flex-wrap">
-                            {tags.map((tag) => (
-                              <Tag key={tag} text={tag} />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="prose max-w-none text-gray-800 dark:text-gray-400">
-                          {summary}
-                        </div>
-                      </div>
-                      <div className="text-base leading-6 font-medium">
-                        <Link
-                          href={`/blog/${slug}`}
-                          className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
-                          aria-label={t('readPost', { title })}
-                        >
-                          {t('readMore')}
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
       </div>
-
-      {posts.length > MAX_DISPLAY && (
-        <div className="flex justify-end text-base leading-6 font-medium">
-          <Link
-            href="/blog"
-            className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
-            aria-label={t('allPostsAria')}
+      <section className="pt-16 pb-12" aria-labelledby="latest-posts">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2
+            id="latest-posts"
+            className="font-serif text-4xl tracking-tight text-gray-900 sm:text-5xl dark:text-gray-100"
           >
-            {t('allPostsLink')}
-          </Link>
+            {t('home.latestPosts')}
+          </h2>
+          {posts.length > 0 && (
+            <Link
+              href="/blog"
+              className="text-sm font-medium whitespace-nowrap text-gray-900 underline underline-offset-4 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300"
+              aria-label={t('allPostsAria')}
+            >
+              {t('allPostsLink')}
+            </Link>
+          )}
         </div>
-      )}
-      {siteMetadata.newsletter.provider !== '' && (
-        <div className="flex items-center justify-center pt-4">
-          <NewsletterForm />
-        </div>
-      )}
+        {!posts.length && <p className="text-gray-700 dark:text-gray-300">{t('noPosts')}</p>}
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, MAX_DISPLAY).map(({ slug, date, title, summary, tags }) => (
+            <li key={slug}>
+              <PostCard headingLevel="h3" {...{ slug, date, title, summary, tags }} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Supervisors />
     </>
   )
 }

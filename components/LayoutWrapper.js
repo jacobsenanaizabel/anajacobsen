@@ -1,6 +1,5 @@
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import Logo from '@/data/logo.svg'
 import Link from './Link'
 import SectionContainer from './SectionContainer'
 import Footer from './Footer'
@@ -19,16 +18,13 @@ const LayoutWrapper = ({ children }) => {
       >
         {t('skipToContent')}
       </a>
-      <div className="flex h-screen flex-col justify-between">
-        <header className="flex items-center justify-between">
+      <div className="flex min-h-screen flex-col justify-between">
+        <header className="flex items-center justify-between pt-4 sm:pt-6">
           <div>
             <Link href="/" aria-label={siteMetadata.headerTitle}>
               <div className="flex items-center justify-between text-rose-900 dark:text-gray-100">
-                <div className="mr-3" aria-hidden="true">
-                  <Logo />
-                </div>
                 {typeof siteMetadata.headerTitle === 'string' ? (
-                  <div className="hidden h-6 text-2xl font-semibold sm:block">
+                  <div className="text-lg font-semibold sm:text-2xl">
                     {siteMetadata.headerTitle}
                   </div>
                 ) : (
@@ -43,13 +39,13 @@ const LayoutWrapper = ({ children }) => {
                 <Link
                   key={link.titleKey}
                   href={link.href}
-                  className="p-1 font-medium text-rose-900 sm:p-4 dark:text-gray-100"
+                  className="px-2.5 py-1 text-sm font-medium text-gray-900 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300"
                 >
                   {t(link.titleKey)}
                 </Link>
               ))}
             </nav>
-            <LanguageSwitcher className="ml-2" />
+            <LanguageSwitcher className="ml-2 sm:ml-6" />
             <ThemeSwitch />
             <MobileNav />
           </div>

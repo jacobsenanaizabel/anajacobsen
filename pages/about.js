@@ -1,21 +1,19 @@
-import { MDXLayoutRenderer } from '@/components/MDXComponents'
-import { getFileBySlug } from '@/lib/mdx'
+import { PageSEO } from '@/components/SEO'
+import siteMetadata from '@/data/siteMetadata'
+import { useTranslation } from '@/lib/i18n'
 
-const DEFAULT_LAYOUT = 'AuthorLayout'
-
-export async function getStaticProps() {
-  const authorDetails = await getFileBySlug('authors', ['default'])
-  return { props: { authorDetails } }
-}
-
-export default function About({ authorDetails }) {
-  const { mdxSource, frontMatter } = authorDetails
+// The About page is intentionally empty: only the header and the footer
+// (contact links + name wordmark) are shown.
+export default function About() {
+  const { t, locale } = useTranslation()
 
   return (
-    <MDXLayoutRenderer
-      layout={frontMatter.layout || DEFAULT_LAYOUT}
-      mdxSource={mdxSource}
-      frontMatter={frontMatter}
-    />
+    <>
+      <PageSEO
+        title={`${t('nav.about')} - ${siteMetadata.author}`}
+        description={siteMetadata.descriptions[locale]}
+      />
+      <h1 className="sr-only">{t('nav.about')}</h1>
+    </>
   )
 }

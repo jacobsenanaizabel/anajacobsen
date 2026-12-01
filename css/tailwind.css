@@ -69,17 +69,6 @@ input:-webkit-autofill:focus {
   transform-box: fill-box;
 }
 
-.cat-scene__sway-a,
-.cat-scene__sway-b {
-  transform-origin: 50% 100%;
-  animation: cat-scene-sway 5s ease-in-out infinite alternate;
-}
-
-.cat-scene__sway-b {
-  animation-duration: 3.6s;
-  animation-direction: alternate-reverse;
-}
-
 .cat-scene__tail {
   transform-origin: 0% 100%;
   animation: cat-scene-tail 2.8s ease-in-out infinite alternate;
@@ -128,15 +117,6 @@ input:-webkit-autofill:focus {
 
 .cat-scene__pop {
   animation: cat-scene-pop 1.4s ease-out forwards;
-}
-
-@keyframes cat-scene-sway {
-  from {
-    transform: skewX(-2deg);
-  }
-  to {
-    transform: skewX(3deg);
-  }
 }
 
 @keyframes cat-scene-tail {
@@ -254,7 +234,19 @@ input:-webkit-autofill:focus {
   }
 
   /* The cat scene loops forever: stop it instead of running it at 0.01ms */
-  .cat-scene * {
+  .cat-scene *,
+  .typing-caret {
     animation: none !important;
+  }
+}
+
+/* Blinking text cursor after the home page title, as if still being typed */
+.typing-caret {
+  animation: typing-caret-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes typing-caret-blink {
+  50% {
+    opacity: 0;
   }
 }
