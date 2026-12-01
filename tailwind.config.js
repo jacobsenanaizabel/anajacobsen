@@ -27,6 +27,8 @@ module.exports = {
       colors: {
         primary: colors.rose,
         gray: colors.neutral,
+        // Deep "British racing" green of the home page hero (300 = light jade for dark mode)
+        moss: { 300: '#8fcfae', 800: '#004225' },
       },
       typography: (theme) => ({
         DEFAULT: {
@@ -42,18 +44,21 @@ module.exports = {
               code: { color: theme('colors.primary.900') },
             },
             h1: {
-              fontWeight: '700',
+              fontWeight: '600',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.900'),
+              fontFamily: defaultTheme.fontFamily.serif.join(', '),
             },
             h2: {
-              fontWeight: '700',
+              fontWeight: '600',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.900'),
+              fontFamily: defaultTheme.fontFamily.serif.join(', '),
             },
             h3: {
               fontWeight: '600',
               color: theme('colors.gray.900'),
+              fontFamily: defaultTheme.fontFamily.serif.join(', '),
             },
             'h4,h5,h6': {
               color: theme('colors.gray.900'),
@@ -111,12 +116,12 @@ module.exports = {
               code: { color: theme('colors.primary.400') },
             },
             h1: {
-              fontWeight: '700',
+              fontWeight: '600',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.100'),
             },
             h2: {
-              fontWeight: '700',
+              fontWeight: '600',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.100'),
             },

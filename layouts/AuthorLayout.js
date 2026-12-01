@@ -12,7 +12,7 @@ export default function AuthorLayout({ children, frontMatter }) {
       <PageSEO title={`${t('nav.about')} - ${name}`} description={t('about.seo', { name })} />
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+          <h1 className="font-serif text-3xl leading-9 font-normal tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
             {t('nav.about')}
           </h1>
         </div>
@@ -25,7 +25,9 @@ export default function AuthorLayout({ children, frontMatter }) {
               height={192}
               className="h-48 w-48 rounded-full"
             />
-            <h2 className="pt-4 pb-2 text-2xl leading-8 font-bold tracking-tight">{name}</h2>
+            <h2 className="pt-4 pb-2 font-serif text-2xl leading-8 font-semibold tracking-tight">
+              {name}
+            </h2>
             <div className="text-gray-800 dark:text-gray-400">{occupation}</div>
             <div className="text-gray-800 dark:text-gray-400">{company}</div>
             <div className="flex space-x-3 pt-6">
