@@ -71,7 +71,7 @@ const MobileNav = () => {
       <div
         id="mobile-menu"
         ref={menuRef}
-        className={`fixed top-0 left-0 z-10 h-full w-full bg-gray-200 duration-300 ease-in-out dark:bg-gray-800 ${
+        className={`fixed top-0 left-0 z-50 h-dvh w-full bg-gray-200 transition-transform duration-300 ease-in-out dark:bg-gray-800 ${
           navShow ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
       >
