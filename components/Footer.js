@@ -33,7 +33,7 @@ export default function Footer() {
       </nav>
       <p
         aria-label={siteMetadata.author}
-        className="mt-6 font-serif text-[16.5cqw] leading-[0.9] tracking-tight whitespace-nowrap select-none"
+        className="mt-6 pb-[0.22em] font-serif text-[16.5cqw] leading-[0.9] tracking-tight whitespace-nowrap select-none"
       >
         <span aria-hidden="true">{name.slice(0, SOLID_LETTERS)}</span>
         <span
