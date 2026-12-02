@@ -3,6 +3,7 @@ import formatDate from '@/lib/utils/formatDate'
 import { useTranslation } from '@/lib/i18n'
 
 // Post preview card used on the home page and in post lists.
+// Links prefetch on hover only: a post's data can be 100+ KB and is never cached long.
 // `headingLevel` keeps the outline right: h3 under a section h2, h2 under a page h1.
 const PostCard = ({ slug, date, title, summary, tags = [], headingLevel = 'h2' }) => {
   const { t, locale } = useTranslation()
@@ -18,6 +19,7 @@ const PostCard = ({ slug, date, title, summary, tags = [], headingLevel = 'h2' }
       <Heading className="mt-2 font-serif text-2xl leading-tight font-semibold">
         <Link
           href={`/blog/${slug}`}
+          prefetch={false}
           className="text-gray-900 hover:text-moss-800 dark:text-gray-100 dark:hover:text-moss-300"
         >
           {title}
@@ -28,6 +30,7 @@ const PostCard = ({ slug, date, title, summary, tags = [], headingLevel = 'h2' }
       </p>
       <Link
         href={`/blog/${slug}`}
+        prefetch={false}
         className="mt-auto pt-3 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300"
         aria-label={t('readPost', { title })}
       >

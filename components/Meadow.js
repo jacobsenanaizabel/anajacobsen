@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from 'next-themes'
+import { strip } from './meadow/strip'
 
 // The WebGL meadow from stylized-grass (components/meadow/*), as the ground of the cat
 // scene, with the two cats standing in it (components/meadow/cats.js).
@@ -29,20 +30,31 @@ const LOOKS = {
   },
 }
 
-// A rounded rectangle (superellipse) whose edge is roughened by the field's coast noise.
-function strip(makeCoast, seed, { cx, depth, width }) {
-  const coast = makeCoast(seed)
-  const p = 4
-  const radiusAt = (a) =>
-    1 / Math.pow(Math.abs(Math.cos(a) / depth) ** p + Math.abs(Math.sin(a) / width) ** p, 1 / p)
-  return {
-    cx,
-    cz: 0,
-    r: Math.max(depth, width),
-    radiusAt,
-    // in world units of coast, whichever way this point is from the middle
-    fray: (x, z) => coast(x, z) / radiusAt(Math.atan2(z, x - cx)),
-  }
+const SEED = 7
+// Horizon a little below the middle of the band, so even the tallest blades
+// and hills stay inside it, with sky above; near edge below the frame.
+const ELEVATION = 15.5
+const SIN = Math.sin((ELEVATION * Math.PI) / 180)
+const FAR = (-0.08 * FRUSTUM) / SIN
+const NEAR = (0.62 * FRUSTUM) / SIN
+// Plain numbers, so they can be sent to the worker (the island itself holds functions).
+const ISLAND = { cx: (NEAR - FAR) / 2, depth: (NEAR + FAR) / 2, width: 30 }
+
+// Runs the expensive part of the paint (the blur) in a Web Worker, off the main thread.
+// Resolves with { data, depth } for paint.load(), or null if the worker fails, in which
+// case mountField computes the paint itself as before.
+function bakePaint(seed, island) {
+  const worker = new Worker(new URL('./meadow/paint.worker.js', import.meta.url), {
+    type: 'module',
+  })
+  const done = new Promise((resolve, reject) => {
+    worker.onmessage = (e) => resolve(e.data)
+    worker.onerror = reject
+  })
+    .catch(() => null)
+    .finally(() => worker.terminate())
+  worker.postMessage({ seed, island })
+  return { done, worker }
 }
 
 /**
@@ -67,34 +79,27 @@ export default function Meadow({ className, style, onCats, children }) {
     let observer
     let cats
 
+    // Started first, so the blur runs while the three.js chunks download.
+    const baking = bakePaint(SEED, ISLAND)
+
     // Client only: the renderer reads window, document and matchMedia when it loads.
     Promise.all([
       import('./meadow/mount'),
       import('./meadow/meadow'),
       import('./meadow/cats'),
-    ]).then(([{ mountField, DAY }, { makeCoast }, { addCats, catFootprints }]) => {
+      baking.done,
+    ]).then(([{ mountField, DAY }, { makeCoast }, { addCats, catFootprints }, paintData]) => {
       const host = hostRef.current
       if (cancelled || !host) return
-      const seed = 7
-      // Horizon a little below the middle of the band, so even the tallest blades
-      // and hills stay inside it, with sky above; near edge below the frame.
-      const elevation = 15.5
-      const sin = Math.sin((elevation * Math.PI) / 180)
-      const far = (-0.08 * FRUSTUM) / sin
-      const near = (0.62 * FRUSTUM) / sin
       let field
       try {
         field = mountField(host, {
-          seed,
+          seed: SEED,
           blades: BLADES,
-          look: { elevation, frustum: FRUSTUM, height: 0 },
-          islands: [
-            strip(makeCoast, seed, {
-              cx: (near - far) / 2,
-              depth: (near + far) / 2,
-              width: 30,
-            }),
-          ],
+          look: { elevation: ELEVATION, frustum: FRUSTUM, height: 0 },
+          // Still passed: used only if the worker failed and paintData is null
+          islands: [strip(makeCoast, SEED, ISLAND)],
+          paintData,
           footprints: catFootprints(),
         })
       } catch {
@@ -114,6 +119,8 @@ export default function Meadow({ className, style, onCats, children }) {
 
     return () => {
       cancelled = true
+      // StrictMode runs this effect twice in dev; do not leave a worker running
+      baking.worker.terminate()
       observer?.disconnect()
       if (cats) {
         onCatsRef.current?.(null)

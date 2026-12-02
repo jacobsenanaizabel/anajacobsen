@@ -194,7 +194,8 @@ export function mountField(host, opts = {}) {
     field = makeField(n)
     /* Only the main island — the scattered ones read as mats floating in the
        paper from down at grass height, because nothing is drawn between. */
-    paint.seed(opts.islands ?? field.islands.slice(0, 1))
+    if (opts.paintData) paint.load(opts.paintData.data, opts.paintData.depth)
+    else paint.seed(opts.islands ?? field.islands.slice(0, 1))
   }
 
   function sow() {

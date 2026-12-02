@@ -1,3 +1,5 @@
+// Math styles only where MDX is rendered, so other pages do not block on them.
+import 'katex/dist/katex.css'
 import { useMemo } from 'react'
 import { getMDXComponent } from 'mdx-bundler/client'
 import Image from './Image'
