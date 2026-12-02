@@ -199,7 +199,8 @@ export function petalAtlas() {
 }
 
 const UP = new THREE.Vector3(0, 1, 0)
-export const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches
+export const REDUCED =
+  typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ---------------------------------------------------------------------------
  * a seeded rng, so a field can be replanted and then found again
@@ -636,6 +637,12 @@ export function makePaint() {
     paveAt,
     pointAt,
     lists: () => ({ inside, fringe, halo }),
+    // Takes the result of seed() computed elsewhere (in the paint worker).
+    load(zone, depthIn) {
+      data.set(zone)
+      depth.set(depthIn)
+      relax(false) // only rebuilds the lists; the blur already ran in the worker
+    },
   }
 }
 

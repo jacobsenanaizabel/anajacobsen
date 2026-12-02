@@ -66,10 +66,22 @@ module.exports = withBundleAnalyzer({
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        // Favicons and images in public/static: not hashed, so a week rather than forever
+        source: '/static/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
+        ],
+      },
     ]
   },
   turbopack: {
     root: __dirname,
+    // Next always ships polyfills (Array.at, Object.hasOwn, trimStart…) that every
+    // browser it supports already has; Lighthouse reports them as legacy JavaScript.
+    resolveAlias: {
+      '../build/polyfills/polyfill-module': './lib/empty-module.js',
+    },
     rules: {
       '*.svg': {
         loaders: ['@svgr/webpack'],
