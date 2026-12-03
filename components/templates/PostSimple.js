@@ -1,11 +1,11 @@
-import Link from '@/components/Link'
-import PageTitle from '@/components/PageTitle'
-import SectionContainer from '@/components/SectionContainer'
-import { BlogSEO } from '@/components/SEO'
+import Link from '@/components/atoms/Link'
+import PageTitle from '@/components/atoms/PageTitle'
+import SectionContainer from '@/components/atoms/SectionContainer'
+import { BlogSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import formatDate from '@/lib/utils/formatDate'
-import Comments from '@/components/comments'
-import ScrollTopAndComment from '@/components/ScrollTopAndComment'
+import Comments from '@/components/organisms/comments'
+import ScrollTopAndComment from '@/components/molecules/ScrollTopAndComment'
 import { useTranslation } from '@/lib/i18n'
 
 export default function PostLayout({ frontMatter, authorDetails, next, prev, children }) {

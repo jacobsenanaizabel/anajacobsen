@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Link from './Link'
+import Link from '@/components/atoms/Link'
 import headerNavLinks from '@/data/headerNavLinks'
 import { useTranslation } from '@/lib/i18n'
 

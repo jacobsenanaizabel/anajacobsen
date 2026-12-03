@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import Pagination from '@/components/Pagination'
-import PostCard from '@/components/PostCard'
+import Pagination from '@/components/molecules/Pagination'
+import PostCard from '@/components/molecules/PostCard'
 import { useTranslation } from '@/lib/i18n'
 
 export default function ListLayout({ posts, title, initialDisplayPosts = [], pagination }) {

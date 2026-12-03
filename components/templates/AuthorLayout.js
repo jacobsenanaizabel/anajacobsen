@@ -1,6 +1,6 @@
-import SocialIcon from '@/components/social-icons'
-import Image from '@/components/Image'
-import { PageSEO } from '@/components/SEO'
+import SocialIcon from '@/components/atoms/social-icons'
+import Image from '@/components/atoms/Image'
+import { PageSEO } from '@/components/core/SEO'
 import { useTranslation } from '@/lib/i18n'
 
 export default function AuthorLayout({ children, frontMatter }) {

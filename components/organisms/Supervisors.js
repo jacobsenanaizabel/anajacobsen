@@ -1,4 +1,4 @@
-import SectionContainer from './SectionContainer'
+import SectionContainer from '@/components/atoms/SectionContainer'
 import catsData from '@/data/catsData'
 import { useTranslation } from '@/lib/i18n'
 

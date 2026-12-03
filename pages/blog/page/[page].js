@@ -1,7 +1,7 @@
-import { PageSEO } from '@/components/SEO'
+import { PageSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import ListLayout from '@/layouts/ListLayout'
+import ListLayout from '@/components/templates/ListLayout'
 import { POSTS_PER_PAGE } from '../../blog'
 import { useTranslation } from '@/lib/i18n'
 

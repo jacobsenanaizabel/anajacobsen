@@ -2,14 +2,14 @@
 import 'katex/dist/katex.css'
 import { useMemo } from 'react'
 import { getMDXComponent } from 'mdx-bundler/client'
-import Image from './Image'
-import CustomLink from './Link'
-import TOCInline from './TOCInline'
-import Pre from './Pre'
-import AuthorLayout from '@/layouts/AuthorLayout'
-import ListLayout from '@/layouts/ListLayout'
-import PostLayout from '@/layouts/PostLayout'
-import PostSimple from '@/layouts/PostSimple'
+import Image from '@/components/atoms/Image'
+import CustomLink from '@/components/atoms/Link'
+import TOCInline from '@/components/molecules/TOCInline'
+import Pre from '@/components/molecules/Pre'
+import AuthorLayout from '@/components/templates/AuthorLayout'
+import ListLayout from '@/components/templates/ListLayout'
+import PostLayout from '@/components/templates/PostLayout'
+import PostSimple from '@/components/templates/PostSimple'
 
 const layouts = { AuthorLayout, ListLayout, PostLayout, PostSimple }
 

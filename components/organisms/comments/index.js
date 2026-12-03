@@ -3,19 +3,19 @@ import dynamic from 'next/dynamic'
 
 const UtterancesComponent = dynamic(
   () => {
-    return import('@/components/comments/Utterances')
+    return import('@/components/organisms/comments/Utterances')
   },
   { ssr: false }
 )
 const GiscusComponent = dynamic(
   () => {
-    return import('@/components/comments/Giscus')
+    return import('@/components/organisms/comments/Giscus')
   },
   { ssr: false }
 )
 const DisqusComponent = dynamic(
   () => {
-    return import('@/components/comments/Disqus')
+    return import('@/components/organisms/comments/Disqus')
   },
   { ssr: false }
 )

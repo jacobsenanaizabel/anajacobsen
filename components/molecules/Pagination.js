@@ -1,4 +1,4 @@
-import Link from '@/components/Link'
+import Link from '@/components/atoms/Link'
 import { useTranslation } from '@/lib/i18n'
 
 export default function Pagination({ totalPages, currentPage }) {

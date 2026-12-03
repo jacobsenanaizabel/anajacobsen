@@ -1,5 +1,5 @@
-import Image from './Image'
-import Link from './Link'
+import Image from '@/components/atoms/Image'
+import Link from '@/components/atoms/Link'
 import { useTranslation } from '@/lib/i18n'
 
 const Card = ({ title, description, imgSrc, href }) => {

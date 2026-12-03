@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from '@/lib/i18n'
-import Meadow from '@/components/Meadow'
+import Meadow from '@/components/organisms/Meadow'
 
 // Band of the 1440×440 drawing. The sky svg slices it to cover the full screen width.
 const VIEW_BOX = '0 100 1440 300'

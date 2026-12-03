@@ -1,4 +1,4 @@
-import Link from './Link'
+import Link from '@/components/atoms/Link'
 import formatDate from '@/lib/utils/formatDate'
 import { useTranslation } from '@/lib/i18n'
 

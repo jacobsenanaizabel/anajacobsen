@@ -1,5 +1,5 @@
-import Link from '@/components/Link'
-import { PageSEO } from '@/components/SEO'
+import Link from '@/components/atoms/Link'
+import { PageSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { useTranslation } from '@/lib/i18n'
 

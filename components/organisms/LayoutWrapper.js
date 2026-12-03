@@ -1,11 +1,11 @@
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import Link from './Link'
-import SectionContainer from './SectionContainer'
-import Footer from './Footer'
-import MobileNav from './MobileNav'
-import ThemeSwitch from './ThemeSwitch'
-import LanguageSwitcher from './LanguageSwitcher'
+import Link from '@/components/atoms/Link'
+import SectionContainer from '@/components/atoms/SectionContainer'
+import Footer from '@/components/organisms/Footer'
+import MobileNav from '@/components/organisms/MobileNav'
+import ThemeSwitch from '@/components/molecules/ThemeSwitch'
+import LanguageSwitcher from '@/components/molecules/LanguageSwitcher'
 import { useTranslation } from '@/lib/i18n'
 
 const LayoutWrapper = ({ children }) => {
