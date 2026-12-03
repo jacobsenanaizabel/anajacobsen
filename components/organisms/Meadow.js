@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { strip } from './meadow/strip'
 
@@ -69,19 +69,25 @@ const bakeCats = () =>
 /**
  * @param onCats    called with the cats' handles once they are in the field, and with
  *                  null when they go (see addCats in components/meadow/cats.js)
+ * @param onFail    called if the meadow cannot be drawn (no WebGL, or its code failed to
+ *                  load), so whatever waits for the cats can stop waiting
  * @param children  laid over the canvas, in the same box, so they move with it
  */
-export default function Meadow({ className, style, onCats, children }) {
+export default function Meadow({ className, style, onCats, onFail, children }) {
   const hostRef = useRef(null)
   const fieldRef = useRef(null)
   const lookRef = useRef(LOOKS.light)
   const dayRef = useRef({})
   const onCatsRef = useRef(onCats)
+  const onFailRef = useRef(onFail)
+  // The canvas fades in once the cats are in it, instead of popping in
+  const [shown, setShown] = useState(false)
   const { resolvedTheme } = useTheme()
 
   useEffect(() => {
     onCatsRef.current = onCats
-  }, [onCats])
+    onFailRef.current = onFail
+  }, [onCats, onFail])
 
   useEffect(() => {
     let cancelled = false
@@ -99,38 +105,47 @@ export default function Meadow({ className, style, onCats, children }) {
       import('./meadow/cats'),
       painting.done,
       sculpting.done,
-    ]).then(([mount, meadow, catsModule, paintData, bodies]) => {
-      const { mountField, DAY } = mount
-      const { makeCoast } = meadow
-      const { addCats, catFootprints } = catsModule
-      const host = hostRef.current
-      if (cancelled || !host) return
-      let field
-      try {
-        field = mountField(host, {
-          seed: SEED,
-          blades: BLADES,
-          look: { elevation: ELEVATION, frustum: FRUSTUM, height: 0 },
-          // Still passed: used only if the worker failed and paintData is null
-          islands: [strip(makeCoast, SEED, ISLAND)],
-          paintData,
-          footprints: catFootprints(),
-        })
-      } catch {
-        return // no WebGL: the page keeps its sky, without a meadow or cats
-      }
-      fieldRef.current = field
-      dayRef.current = DAY
-      field.light({ ...DAY, ...lookRef.current })
-      // bodies is null if the worker failed: addCats then sculpts them itself
-      cats = addCats(field, bodies ?? undefined)
-      onCatsRef.current?.(cats)
+    ])
+      .then(([mount, meadow, catsModule, paintData, bodies]) => {
+        const { mountField, DAY } = mount
+        const { makeCoast } = meadow
+        const { addCats, catFootprints } = catsModule
+        const host = hostRef.current
+        if (cancelled || !host) return
+        let field
+        try {
+          field = mountField(host, {
+            seed: SEED,
+            blades: BLADES,
+            look: { elevation: ELEVATION, frustum: FRUSTUM, height: 0 },
+            // Still passed: used only if the worker failed and paintData is null
+            islands: [strip(makeCoast, SEED, ISLAND)],
+            paintData,
+            footprints: catFootprints(),
+          })
+        } catch {
+          // no WebGL: the page keeps its sky, without a meadow or cats
+          onFailRef.current?.()
+          return
+        }
+        fieldRef.current = field
+        dayRef.current = DAY
+        field.light({ ...DAY, ...lookRef.current })
+        // bodies is null if the worker failed: addCats then sculpts them itself
+        cats = addCats(field, bodies ?? undefined)
+        onCatsRef.current?.(cats)
+        // after the first frame is drawn, so the fade shows the cats and not an empty canvas
+        requestAnimationFrame(() => !cancelled && setShown(true))
 
-      observer = new IntersectionObserver(([entry]) =>
-        entry.isIntersecting ? field.resume() : field.pause()
-      )
-      observer.observe(host)
-    })
+        observer = new IntersectionObserver(([entry]) =>
+          entry.isIntersecting ? field.resume() : field.pause()
+        )
+        observer.observe(host)
+      })
+      .catch(() => {
+        // a chunk failed to download (e.g. offline): same as no WebGL
+        if (!cancelled) onFailRef.current?.()
+      })
 
     return () => {
       cancelled = true
@@ -155,7 +170,11 @@ export default function Meadow({ className, style, onCats, children }) {
 
   return (
     <div className={className} style={style}>
-      <div ref={hostRef} aria-hidden="true" className="absolute inset-0" />
+      <div
+        ref={hostRef}
+        aria-hidden="true"
+        className={`absolute inset-0 transition-opacity duration-700 ease-out ${shown ? 'opacity-100' : 'opacity-0'}`}
+      />
       {children}
     </div>
   )

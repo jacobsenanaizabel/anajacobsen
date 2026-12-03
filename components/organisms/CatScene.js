@@ -7,6 +7,8 @@ const VIEW_BOX = '0 100 1440 300'
 // Height of the band. Its top third is open sky, which the home page tucks under the hero.
 export const SCENE_HEIGHT = 'clamp(13rem, 21vw, 27rem)'
 const HEART = 'M0 3 C 0 -1 5 -1 5 3 C 5 -1 10 -1 10 3 C 10 7 5 9 5 11 C 5 9 0 7 0 3 Z'
+// Snored where the cats will be while they are still being sculpted
+const SNORE = 'zZzzzZzzZzZZ'
 const PET_MS = 1800
 const STROKE_TO_PET = 140
 
@@ -51,6 +53,9 @@ export default function CatScene() {
   const [petted, setPetted] = useState({ tuxedo: false, cream: false })
   // Where each 3D cat is on screen, in px within the meadow; null until they are in it.
   const [spots, setSpots] = useState(null)
+  // The meadow could not be drawn (no WebGL): stop snoring, keep the sky
+  const [failed, setFailed] = useState(false)
+  const onFail = useCallback(() => setFailed(true), [])
 
   useEffect(() => {
     const current = timers.current
@@ -134,7 +139,25 @@ export default function CatScene() {
 
         {/* A little wider than the band, so the parallax shift never shows its edge.
             What is laid over the cats moves with them. */}
-        <Meadow className="absolute inset-y-0 -right-8 -left-8" style={layer(22)} onCats={onCats}>
+        <Meadow
+          className="absolute inset-y-0 -right-8 -left-8"
+          style={layer(22)}
+          onCats={onCats}
+          onFail={onFail}
+        >
+          {/* Fades out as the meadow fades in (Meadow.js), so the two cross */}
+          {!failed && (
+            <p
+              aria-hidden="true"
+              className={`cat-scene__snore absolute inset-x-0 top-[60%] m-0 text-center text-base tracking-[0.18em] transition-opacity duration-700 ${bubble} ${spots ? 'opacity-0' : 'opacity-100'}`}
+            >
+              {SNORE.split('').map((letter, i) => (
+                <span key={i} style={{ animationDelay: `${(i * 0.11).toFixed(2)}s` }}>
+                  {letter}
+                </span>
+              ))}
+            </p>
+          )}
           {spots && (
             <>
               {[
