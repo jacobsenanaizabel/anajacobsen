@@ -40,22 +40,31 @@ const NEAR = (0.62 * FRUSTUM) / SIN
 // Plain numbers, so they can be sent to the worker (the island itself holds functions).
 const ISLAND = { cx: (NEAR - FAR) / 2, depth: (NEAR + FAR) / 2, width: 30 }
 
-// Runs the expensive part of the paint (the blur) in a Web Worker, off the main thread.
-// Resolves with { data, depth } for paint.load(), or null if the worker fails, in which
-// case mountField computes the paint itself as before.
-function bakePaint(seed, island) {
-  const worker = new Worker(new URL('./meadow/paint.worker.js', import.meta.url), {
-    type: 'module',
-  })
+// Sends one message to a Web Worker and waits for its one answer, off the main thread.
+// Resolves with the answer, or null if the worker fails, in which case the caller
+// computes the same thing itself, as before the workers existed.
+function bake(worker, message) {
   const done = new Promise((resolve, reject) => {
     worker.onmessage = (e) => resolve(e.data)
     worker.onerror = reject
   })
     .catch(() => null)
     .finally(() => worker.terminate())
-  worker.postMessage({ seed, island })
+  worker.postMessage(message)
   return { done, worker }
 }
+
+// `new Worker(new URL(...))` has to be written out in full for the bundler to find
+// the file, so each worker gets its own line here.
+// The paint's blur → { data, depth } for paint.load()
+const bakePaint = () =>
+  bake(new Worker(new URL('./meadow/paint.worker.js', import.meta.url), { type: 'module' }), {
+    seed: SEED,
+    island: ISLAND,
+  })
+// The cats' bodies → { cream, tuxedo } for addCats()
+const bakeCats = () =>
+  bake(new Worker(new URL('./meadow/cats.worker.js', import.meta.url), { type: 'module' }), {})
 
 /**
  * @param onCats    called with the cats' handles once they are in the field, and with
@@ -79,16 +88,21 @@ export default function Meadow({ className, style, onCats, children }) {
     let observer
     let cats
 
-    // Started first, so the blur runs while the three.js chunks download.
-    const baking = bakePaint(SEED, ISLAND)
+    // Started first and in parallel, so they run while the three.js chunks download.
+    const painting = bakePaint()
+    const sculpting = bakeCats()
 
     // Client only: the renderer reads window, document and matchMedia when it loads.
     Promise.all([
       import('./meadow/mount'),
       import('./meadow/meadow'),
       import('./meadow/cats'),
-      baking.done,
-    ]).then(([{ mountField, DAY }, { makeCoast }, { addCats, catFootprints }, paintData]) => {
+      painting.done,
+      sculpting.done,
+    ]).then(([mount, meadow, catsModule, paintData, bodies]) => {
+      const { mountField, DAY } = mount
+      const { makeCoast } = meadow
+      const { addCats, catFootprints } = catsModule
       const host = hostRef.current
       if (cancelled || !host) return
       let field
@@ -108,7 +122,8 @@ export default function Meadow({ className, style, onCats, children }) {
       fieldRef.current = field
       dayRef.current = DAY
       field.light({ ...DAY, ...lookRef.current })
-      cats = addCats(field)
+      // bodies is null if the worker failed: addCats then sculpts them itself
+      cats = addCats(field, bodies ?? undefined)
       onCatsRef.current?.(cats)
 
       observer = new IntersectionObserver(([entry]) =>
@@ -119,8 +134,9 @@ export default function Meadow({ className, style, onCats, children }) {
 
     return () => {
       cancelled = true
-      // StrictMode runs this effect twice in dev; do not leave a worker running
-      baking.worker.terminate()
+      // StrictMode runs this effect twice in dev; do not leave workers running
+      painting.worker.terminate()
+      sculpting.worker.terminate()
       observer?.disconnect()
       if (cats) {
         onCatsRef.current?.(null)
