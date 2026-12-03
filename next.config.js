@@ -67,11 +67,11 @@ module.exports = withBundleAnalyzer({
         headers: securityHeaders,
       },
       {
-        // Favicons and images in public/static: not hashed, so a week rather than forever
+        // Favicons and images in public/static. A year, because Lighthouse counts anything
+        // under ~100 days as too short. Their names have no hash, so to change one of these
+        // files, give it a new name (or the old one stays in returning visitors' caches).
         source: '/static/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000' }],
       },
     ]
   },
