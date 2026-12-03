@@ -77,5 +77,13 @@
   "cats.tuxedo.line": "Sleeps on the Esc key. Approves a post by not waking up.",
   "cats.cream.role": "Senior Code Reviewer",
   "cats.cream.line": "Reads every line with big blue eyes. Very strict about typos.",
-  "footer.social": "Social links"
+  "footer.social": "Social links",
+  "about.hello": "Hello! I'm Ana",
+  "about.intro": "I'm a software engineer working mostly with Node, TypeScript, React and React Native, with plenty of other interests on the side. I like building interfaces that make you feel at home, and I love taking a monster of a problem and making it simple.",
+  "about.offKeyboard.title": "Off the keyboard",
+  "about.offKeyboard.body": "I love learning human languages too. That's why this site speaks English, Portuguese, Spanish and Italian. I live with my two cats. They're in charge of making sure I work with quality, and every night I pay them in sachets.",
+  "about.site.title": "About this site",
+  "about.site.body": "Rewritten more times than I can count. Not this time! Something always dragged me down. This time it's staying. And it's no longer only about technology: I want to embrace the world outside office hours (which, let's be honest, might still be about technology).",
+  "about.sayHi.title": "Say hi",
+  "about.sayHi.body": "I'm open to new projects and always happy to chat about life, technology and everything else. Send me a hi at {email}."
 }

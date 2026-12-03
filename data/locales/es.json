@@ -77,5 +77,13 @@
   "cats.tuxedo.line": "Duerme sobre la tecla Esc. Aprueba una publicación no despertándose.",
   "cats.cream.role": "Responsable de Revisión de Código",
   "cats.cream.line": "Lee cada línea con grandes ojos azules. No deja pasar ni una errata.",
-  "footer.social": "Redes sociales"
+  "footer.social": "Redes sociales",
+  "about.hello": "¡Hola! Soy Ana",
+  "about.intro": "Soy ingeniera de software y trabajo sobre todo con Node, TypeScript, React y React Native, con muchos otros intereses aparte. Me gusta construir interfaces que te hagan sentir como en casa, y me encanta tomar un problema monstruoso y volverlo simple.",
+  "about.offKeyboard.title": "Lejos del teclado",
+  "about.offKeyboard.body": "También me encanta aprender idiomas. Por eso este sitio habla inglés, portugués, español e italiano. Vivo con mis dos gatos. Ellos se encargan de que trabaje con calidad, y cada noche les pago en sobrecitos.",
+  "about.site.title": "Sobre este sitio",
+  "about.site.body": "Reescrito más veces de las que puedo contar. ¡Esta vez no! Siempre había algo que me desanimaba. Esta vez se queda. Y ya no trata solo de tecnología: quiero abrazar el mundo fuera del horario de trabajo (que, seamos sinceros, quizá siga siendo tecnología).",
+  "about.sayHi.title": "Saluda",
+  "about.sayHi.body": "Estoy abierta a nuevos proyectos y siempre feliz de charlar sobre la vida, la tecnología y todo lo demás. Mándame un hola a {email}."
 }

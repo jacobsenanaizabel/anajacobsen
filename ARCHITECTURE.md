@@ -46,7 +46,7 @@ Pages are the Next.js routes in `pages/`. Import components with the full path, 
 | `/tags`             | `pages/tags.js`             | tag counts                          |
 | `/tags/[tag]`       | `pages/tags/[tag].js`       | posts with that tag (+ RSS per tag) |
 | `/projects`         | `pages/projects.js`         | `data/projectsData.js`              |
-| `/about`            | `pages/about.js`            | none (header + footer only)         |
+| `/about`            | `pages/about.js`            | `about.*` keys in `data/locales`    |
 
 ## Content pipeline
 
