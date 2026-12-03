@@ -408,7 +408,8 @@ export function addCats(field, bodies = sculptCats()) {
     /* the tuxedo breathes, and purrs when petted */
     const breath = still ? 0 : Math.sin((time * Math.PI * 2) / 3.2)
     tuxedo.body.scale.y = 1 + 0.03 * breath
-    tuxedo.body.position.z = petted.tuxedo ? Math.sin(time * 95) * 0.003 : 0
+    /* the purr is a fast shiver: exactly what reduced motion asks to leave out */
+    tuxedo.body.position.z = petted.tuxedo && !still ? Math.sin(time * 95) * 0.003 : 0
 
     /* the cream one breathes a little, blinks, watches, and hops when petted */
     cream.body.scale.y = 1 + 0.012 * breath

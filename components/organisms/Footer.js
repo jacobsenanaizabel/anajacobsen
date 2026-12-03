@@ -31,10 +31,11 @@ export default function Footer() {
           </a>
         ))}
       </nav>
-      <p
-        aria-label={siteMetadata.author}
-        className="mt-6 pb-[0.22em] font-serif text-[16.5cqw] leading-[0.9] tracking-tight whitespace-nowrap select-none"
-      >
+      {/* The wordmark is split in two spans (solid + outline), which a screen reader would
+          read as "ana jac" "obsen". aria-label is not reliable on a <p>, so the name is
+          given as hidden text and the visible pieces are hidden from assistive tech. */}
+      <p className="mt-6 pb-[0.22em] font-serif text-[16.5cqw] leading-[0.9] tracking-tight whitespace-nowrap select-none">
+        <span className="sr-only">{siteMetadata.author}</span>
         <span aria-hidden="true">{name.slice(0, SOLID_LETTERS)}</span>
         <span
           aria-hidden="true"

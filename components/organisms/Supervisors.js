@@ -64,7 +64,7 @@ export default function Supervisors() {
           {t('home.supervisorsTitle')}
         </h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-          {catsData.map(({ id, name }) => (
+          {catsData.map(({ id, name, nickname }) => (
             <li
               key={id}
               className="rounded-xl border border-white/10 bg-white/[0.04] p-6 dark:border-white/10"
@@ -74,7 +74,10 @@ export default function Supervisors() {
                 {portraits[id]}
               </svg>
               <h3 className="mt-4 font-serif text-3xl">{name}</h3>
-              <p className="mt-2 font-mono text-[11px] text-[#9be564]">{t(`cats.${id}.role`)}</p>
+              {/* Nickname and role share one small line under the name */}
+              <p className="mt-2 font-mono text-[11px] text-[#9be564]">
+                {nickname} · {t(`cats.${id}.role`)}
+              </p>
               <p className="mt-3 text-sm leading-6 text-[#e6dfcf]">{t(`cats.${id}.line`)}</p>
             </li>
           ))}

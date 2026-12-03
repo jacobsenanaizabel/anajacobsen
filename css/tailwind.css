@@ -59,6 +59,17 @@ input:-webkit-autofill:focus {
   outline-color: #fb7185;
 }
 
+/* The body clips sideways overflow (overflow-x-clip in _document.js): the full-width
+   bands (w-screen) and the meadow canvas, 64px wider than the screen for the parallax,
+   must never make the page scroll sideways. `clip` needs Safari 16+; older browsers get
+   `hidden`, which does the same here (clip is preferred because it keeps position:
+   sticky working). */
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
 /* The peach gradient is the light theme; dark mode uses a dark background */
 .dark .light-theme-2 {
   background-image: none;

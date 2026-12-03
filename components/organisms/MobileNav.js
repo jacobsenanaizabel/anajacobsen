@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from '@/components/atoms/Link'
+import { LanguageLinks } from '@/components/molecules/LanguageSwitcher'
 import headerNavLinks from '@/data/headerNavLinks'
 import { useTranslation } from '@/lib/i18n'
 
@@ -97,7 +98,7 @@ const MobileNav = () => {
             </svg>
           </button>
         </div>
-        <nav aria-label={t('mobileNav')} className="fixed mt-8 h-full">
+        <nav aria-label={t('mobileNav')} className="mt-8">
           {headerNavLinks.map((link) => (
             <div key={link.titleKey} className="px-12 py-4">
               <Link
@@ -110,6 +111,25 @@ const MobileNav = () => {
             </div>
           ))}
         </nav>
+        <section aria-labelledby="mobile-languages" className="mt-8 px-12">
+          <h2
+            id="mobile-languages"
+            className="font-mono text-xs tracking-[0.15em] text-gray-700 uppercase dark:text-gray-300"
+          >
+            {t('language')}
+          </h2>
+          <LanguageLinks
+            className="mt-3 flex flex-wrap gap-2"
+            onSelect={() => setNavShow(false)}
+            itemClassName={(active) =>
+              `flex items-center gap-1.5 rounded-full px-4 py-2 text-base ${
+                active
+                  ? 'bg-gray-900 font-semibold text-white dark:bg-gray-100 dark:text-gray-900'
+                  : 'bg-white/70 text-gray-900 dark:bg-gray-700 dark:text-gray-100'
+              }`
+            }
+          />
+        </section>
       </div>
     </div>
   )

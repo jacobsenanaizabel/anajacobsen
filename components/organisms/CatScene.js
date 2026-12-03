@@ -203,6 +203,7 @@ export default function CatScene() {
                   <span
                     className={`cat-scene__pop text-base ${bubble}`}
                     style={{ left: spots.tuxedo.headX - 60, top: spots.tuxedo.headY - 52 }}
+                    aria-hidden="true"
                   >
                     prrr… prrr…
                   </span>
@@ -214,6 +215,7 @@ export default function CatScene() {
                   <span
                     className={`cat-scene__pop text-base ${bubble}`}
                     style={{ left: spots.cream.headX + 24, top: spots.cream.headY - 48 }}
+                    aria-hidden="true"
                   >
                     mrrp!
                   </span>

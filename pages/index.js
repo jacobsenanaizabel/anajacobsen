@@ -3,11 +3,13 @@ import { PageSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
 import PostCard from '@/components/molecules/PostCard'
+import FeaturedPostCard from '@/components/molecules/FeaturedPostCard'
 import Supervisors from '@/components/organisms/Supervisors'
 
 import CatScene, { SCENE_HEIGHT } from '@/components/organisms/CatScene'
 import { useTranslation } from '@/lib/i18n'
 
+// The latest post is featured; up to this many more go in the grid below it
 const MAX_DISPLAY = 3
 
 export async function getStaticProps({ locale }) {
@@ -29,7 +31,9 @@ export default function Home({ posts }) {
             <span className="dark:hidden">{t('home.dawn')}</span>
             <span className="hidden dark:inline">{t('home.night')}</span>
             {' · '}
-            {t('home.hint')}
+            {/* By pointer, not screen width: a tablet gets "tap", a narrow laptop window keeps the mouse */}
+            <span className="pointer-coarse:hidden">{t('home.hint')}</span>
+            <span className="hidden pointer-coarse:inline">{t('home.hintTouch')}</span>
           </p>
           <h1 className="mt-4 font-serif text-5xl leading-[1.05] tracking-tight text-gray-900 sm:text-7xl dark:text-gray-100">
             {t('home.title')}{' '}
@@ -48,7 +52,7 @@ export default function Home({ posts }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/blog"
-              className="rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
+              className="rounded-md bg-rose-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
             >
               {t('home.readBlog')}
             </Link>
@@ -78,13 +82,16 @@ export default function Home({ posts }) {
           )}
         </div>
         {!posts.length && <p className="text-gray-700 dark:text-gray-300">{t('noPosts')}</p>}
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(0, MAX_DISPLAY).map(({ slug, date, title, summary, tags }) => (
-            <li key={slug}>
-              <PostCard headingLevel="h3" {...{ slug, date, title, summary, tags }} />
-            </li>
-          ))}
-        </ul>
+        {posts[0] && <FeaturedPostCard {...posts[0]} />}
+        {posts.length > 1 && (
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.slice(1, 1 + MAX_DISPLAY).map(({ slug, date, title, summary, tags }) => (
+              <li key={slug}>
+                <PostCard headingLevel="h3" {...{ slug, date, title, summary, tags }} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
       <Supervisors />
     </>
