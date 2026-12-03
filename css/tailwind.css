@@ -98,6 +98,12 @@ input:-webkit-autofill:focus {
   animation: cat-scene-zzz 3s ease-out infinite;
 }
 
+/* The cats snoring while they are sculpted: each letter rises and falls, one after another */
+.cat-scene__snore span {
+  display: inline-block;
+  animation: cat-scene-snore 1.4s ease-in-out infinite alternate;
+}
+
 .cat-scene__stars {
   animation: cat-scene-twinkle 2.4s ease-in-out infinite alternate;
 }
@@ -159,6 +165,18 @@ input:-webkit-autofill:focus {
   }
   97% {
     transform: scaleY(0.1);
+  }
+}
+
+/* With reduced motion the scene sets animation: none, so the letters just stay still */
+@keyframes cat-scene-snore {
+  from {
+    opacity: 0.3;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-3px);
   }
 }
 

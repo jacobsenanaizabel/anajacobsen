@@ -52,8 +52,9 @@ There is no test suite. The build is the main safety net, because it prerenders 
 
 - JavaScript only (`.js` / `.mjs`), no TypeScript.
 - Prettier: no semicolons, single quotes, 2 spaces, width 100. Let `npm run lint` format code.
-- Use the path aliases: `@/components`, `@/data`, `@/layouts`, `@/lib`, `@/css`.
-- Internal links use `@/components/Link`, images use `@/components/Image`. Do not import `next/link` or `next/image` directly in pages/layouts.
+- Use the path aliases: `@/components`, `@/data`, `@/lib`, `@/css`.
+- Components follow Atomic Design: `components/atoms`, `molecules`, `organisms`, `templates` (page layouts), and `core` (no UI: SEO, MDX renderer, analytics). Put a new component at the lowest level that fits; see `ARCHITECTURE.md`.
+- Internal links use `@/components/atoms/Link`, images use `@/components/atoms/Image`. Do not import `next/link` or `next/image` directly in pages/templates.
 
 ### Content (posts)
 
@@ -73,7 +74,7 @@ There is no test suite. The build is the main safety net, because it prerenders 
 
 ### Site configuration
 
-- Site-wide settings (title, URLs, analytics, comments, newsletter): `data/siteMetadata.js`.
+- Site-wide settings (title, URLs, analytics, comments): `data/siteMetadata.js`.
 - Header menu: `data/headerNavLinks.js`. Projects page: `data/projectsData.js`. Author bio: `data/authors/default.md`.
 
 ### Git
@@ -89,9 +90,3 @@ There is no test suite. The build is the main safety net, because it prerenders 
 - Without a translation the English post is shown in that locale with a translated fallback notice (`post.fallbackNotice`).
 - Translated files are never separate posts, slugs, tags or sitemap entries. RSS stays English.
 - UI strings live in `data/locales/*.json`; run `node scripts/check-locales.mjs` after editing them.
-
-## Known issues
-
-- The home page logo (`data/logo2.svg`, fixed `width="500"`) overflows on narrow mobile screens.
-- `siteUrl`, `email`, `github` and `linkedin` in `data/siteMetadata.js` are still template placeholders.
-- Some sample posts from the template are still in `data/blog/`.
