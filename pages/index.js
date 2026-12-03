@@ -1,11 +1,11 @@
-import Link from '@/components/Link'
-import { PageSEO } from '@/components/SEO'
+import Link from '@/components/atoms/Link'
+import { PageSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import PostCard from '@/components/PostCard'
-import Supervisors from '@/components/Supervisors'
+import PostCard from '@/components/molecules/PostCard'
+import Supervisors from '@/components/organisms/Supervisors'
 
-import CatScene, { SCENE_HEIGHT } from '@/components/CatScene'
+import CatScene, { SCENE_HEIGHT } from '@/components/organisms/CatScene'
 import { useTranslation } from '@/lib/i18n'
 
 const MAX_DISPLAY = 3

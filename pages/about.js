@@ -1,4 +1,4 @@
-import { PageSEO } from '@/components/SEO'
+import { PageSEO } from '@/components/core/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { useTranslation } from '@/lib/i18n'
 

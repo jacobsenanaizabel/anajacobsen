@@ -64,7 +64,7 @@ input:-webkit-autofill:focus {
   background-image: none;
 }
 
-/* Home page cat scene (components/CatScene.js). Only transform and opacity are animated. */
+/* Home page cat scene (components/organisms/CatScene.js). Only transform and opacity are animated. */
 .cat-scene svg * {
   transform-box: fill-box;
 }

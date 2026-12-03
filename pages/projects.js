@@ -1,7 +1,7 @@
 import siteMetadata from '@/data/siteMetadata'
 import projectsData from '@/data/projectsData'
-import Card from '@/components/Card'
-import { PageSEO } from '@/components/SEO'
+import Card from '@/components/molecules/Card'
+import { PageSEO } from '@/components/core/SEO'
 import { useTranslation } from '@/lib/i18n'
 
 export default function Projects() {
@@ -22,17 +22,21 @@ export default function Projects() {
           </p>
         </div>
         <div className="container py-12">
-          <div className="-m-4 flex flex-wrap">
-            {projectsData.map((d) => (
-              <Card
-                key={d.title}
-                title={d.title}
-                description={d.description}
-                imgSrc={d.imgSrc}
-                href={d.href}
-              />
-            ))}
-          </div>
+          {projectsData.length === 0 ? (
+            <p className="text-gray-600 dark:text-gray-400">{t('projects.empty')}</p>
+          ) : (
+            <div className="-m-4 flex flex-wrap">
+              {projectsData.map((d) => (
+                <Card
+                  key={d.title}
+                  title={d.title}
+                  description={d.description}
+                  imgSrc={d.imgSrc}
+                  href={d.href}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </>

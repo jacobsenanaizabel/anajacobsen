@@ -39,9 +39,10 @@ Then open [http://localhost:3000](http://localhost:3000). Posts live in `data/bl
 
 Always happy to exchange ideas or just chat about tech, so feel free to reach out! ☕
 
-- 💼 LinkedIn: [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile)
+- 💼 LinkedIn: [linkedin.com/in/ana-izabel-jacobsen](https://www.linkedin.com/in/ana-izabel-jacobsen/)
 - 🐙 GitHub: [@jacobsenanaizabel](https://github.com/jacobsenanaizabel)
-- ✉️ Email: [your-email@example.com](mailto:your-email@example.com)
+- 🌐 Site: [anajacobsen.com](https://anajacobsen.com)
+- ✉️ Email: [hello@anajacobsen.com](mailto:hello@anajacobsen.com)
 
 ## 📄 License
 
