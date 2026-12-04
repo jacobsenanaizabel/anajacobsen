@@ -6,7 +6,7 @@ import { useTranslation } from '@/lib/i18n'
 
 // The latest post on the home page: full width, with a picture, the whole summary and
 // the reading time. The picture is the post's first `images` entry, or a landscape
-// generated from its slug (PostArt). Same palette and type as PostCard.
+// generated from its slug (PostArt, posed by `art`). Same palette and type as PostCard.
 const FeaturedPostCard = ({
   slug,
   date,
@@ -14,6 +14,7 @@ const FeaturedPostCard = ({
   summary,
   tags = [],
   images,
+  art,
   readingMinutes,
   headingLevel = 'h3',
 }) => {
@@ -35,7 +36,7 @@ const FeaturedPostCard = ({
             className="object-cover"
           />
         ) : (
-          <PostArt slug={slug} className="absolute inset-0 h-full w-full" />
+          <PostArt slug={slug} art={art} className="absolute inset-0 h-full w-full" />
         )}
       </div>
       <div className="flex flex-col p-6 md:col-span-2 md:p-8">

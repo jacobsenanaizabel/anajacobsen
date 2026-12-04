@@ -22,7 +22,8 @@ const DisqusComponent = dynamic(
 
 const Comments = ({ frontMatter }) => {
   const comment = siteMetadata?.comment
-  if (!comment || Object.keys(comment).length === 0) return <></>
+  // No provider means comments are off: render nothing, not even the empty block
+  if (!comment?.provider) return null
   return (
     <div id="comment">
       {siteMetadata.comment && siteMetadata.comment.provider === 'giscus' && <GiscusComponent />}
