@@ -2,7 +2,7 @@
 title: 'Orchestrating Claude Code with GitHub Actions: how this blog was rebuilt in 3 days'
 date: '2026-12-06'
 tags: ['ai-agents', 'github-actions', 'claude-code', 'orchestration']
-draft: true
+draft: false
 images: ['/static/images/orchestrating-claude-with-github-actions.webp']
 summary: 'I grab a coffee, review an idea, write about it, add a label, and Claude takes that idea out of the oven. I have a flow to make sure what comes out of the oven is good, but the merge is still mine.'
 ---

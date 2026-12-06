@@ -2,7 +2,7 @@
 title: 'Orquestrando o Claude Code com GitHub Actions: como este blog foi refeito em 3 dias'
 date: '2026-12-06'
 tags: ['ai-agents', 'github-actions', 'claude-code', 'orchestration']
-draft: true
+draft: false
 images: ['/static/images/orchestrating-claude-with-github-actions.webp']
 summary: 'Eu tomo um café, reviso uma ideia, escrevo sobre ela, coloco uma label e o Claude tira essa ideia do forno. Tenho um fluxo para garantir que o que sai do forno está bom, mas o merge continua sendo meu.'
 ---
