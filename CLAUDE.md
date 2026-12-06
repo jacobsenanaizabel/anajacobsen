@@ -78,7 +78,7 @@ A PR is not ready to merge until CI is green. Run these steps locally before pus
 
 - Posts live in `data/blog/` as `.md` or `.mdx`. Sub-folders become nested URLs.
 - Required front matter: `title`, `date` (`'YYYY-MM-DD'`), `tags`, `draft`, `summary`.
-- Optional: `layout` (`PostLayout` default, or `PostSimple`), `authors`, `images`, `canonicalUrl`, `lastmod`.
+- Optional: `layout` (`PostLayout` default, or `PostSimple`), `authors`, `images`, `canonicalUrl`, `lastmod`, `pinned` (`true` keeps the post first on the home page).
 - Multi-line YAML values must indent their continuation lines, or the build fails.
 - Footnotes use `[^name]` syntax. Inline `^[...]` footnotes are **not** supported.
 - Images go in `public/static/images/` and are referenced as `/static/images/...`.
@@ -105,7 +105,7 @@ A PR is not ready to merge until CI is green. Run these steps locally before pus
 ## Translations
 
 - Posts: add `slug.<locale>.md(x)` next to the English `slug.md(x)` (locales: `pt`, `es`, `it`). The English file is required. Do not use locale folders.
-- Translate `title`, `summary` and the body; keep `date`, `tags` and `draft` consistent with the English file.
+- Translate `title`, `summary` and the body; keep `date`, `tags`, `draft` and `pinned` consistent with the English file.
 - Without a translation the English post is shown in that locale with a translated fallback notice (`post.fallbackNotice`).
 - Translated files are never separate posts, slugs, tags or sitemap entries. RSS stays English.
 - UI strings live in `data/locales/*.json`; run `node scripts/check-locales.mjs` after editing them.

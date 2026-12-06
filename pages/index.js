@@ -9,11 +9,14 @@ import Supervisors from '@/components/organisms/Supervisors'
 import CatScene, { SCENE_HEIGHT } from '@/components/organisms/CatScene'
 import { useTranslation } from '@/lib/i18n'
 
-// The latest post is featured; up to this many more go in the grid below it
+// The first post is featured; up to this many more go in the grid below it
 const MAX_DISPLAY = 3
 
 export async function getStaticProps({ locale }) {
-  const posts = await getAllFilesFrontMatter('blog', locale)
+  // `pinned: true` in the front matter keeps a post first on the home page; the rest stay newest first
+  const posts = (await getAllFilesFrontMatter('blog', locale)).sort(
+    (a, b) => Number(b.pinned === true) - Number(a.pinned === true)
+  )
 
   return { props: { posts } }
 }
