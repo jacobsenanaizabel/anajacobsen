@@ -4,6 +4,7 @@ date: '2026-12-04'
 art: wave
 tags: ['meta', 'ai-agents']
 draft: false
+pinned: true
 summary: This blog is alive again! You're welcome. Pull up a chair, make yourself at home, an agent will bring you something to drink in a sec.
 ---
 

@@ -4,6 +4,7 @@ date: '2026-12-04'
 art: wave
 tags: ['meta', 'ai-agents']
 draft: false
+pinned: true
 summary: Esse blog está vivo de novo! De nada. Puxa uma cadeira, fica à vontade, que já já um agent traz algo pra você beber.
 ---
 
