@@ -17,16 +17,21 @@ This project is independent from the `glintt` monorepo above it. The parent `CLA
 
 ## Commands
 
-| Task                       | Command           |
-| -------------------------- | ----------------- |
-| Install                    | `npm install`     |
-| Dev server                 | `npm run dev`     |
-| Dev with live post reload  | `npm start`       |
-| Production build + sitemap | `npm run build`   |
-| Serve production build     | `npm run serve`   |
-| Lint (auto-fix)            | `npm run lint`    |
-| New post (interactive)     | `npm run compose` |
-| Bundle analysis            | `npm run analyze` |
+| Task                       | Command                           |
+| -------------------------- | --------------------------------- |
+| Install                    | `npm install`                     |
+| Dev server                 | `npm run dev`                     |
+| Dev with live post reload  | `npm start`                       |
+| Production build + sitemap | `npm run build`                   |
+| Serve production build     | `npm run serve`                   |
+| Lint (auto-fix)            | `npm run lint`                    |
+| Color contrast check       | `node scripts/check-contrast.mjs` |
+| New post (interactive)     | `npm run compose`                 |
+| Bundle analysis            | `npm run analyze`                 |
+
+## Skills
+
+Project skills live in `.claude/skills/`: `/review-blog` before a PR, `/check-ui` after UI changes. Neither fixes anything. For logic bugs, use `/code-review`.
 
 ## Definition of done
 
@@ -34,9 +39,22 @@ A change is finished only when all of these pass:
 
 1. `npm run lint` exits with 0 errors (warnings are allowed).
 2. `npm run build` succeeds.
-3. If UI changed: the affected pages were opened and look right in **light and dark** mode, on desktop and mobile width.
+3. `node scripts/check-contrast.mjs` exits with 0 (every color pair meets WCAG AA).
+4. If UI changed: the affected pages were opened and look right in **light and dark** mode, on desktop and mobile width. Use `/check-ui`.
 
 There is no test suite. The build is the main safety net, because it prerenders every page and post.
+
+`/review-blog` runs all of the above in one go.
+
+### CI
+
+`.github/workflows/ci.yml` runs on every pull request to `master` and on every push to `master`. It runs, in order:
+
+1. Lint: `npx eslint pages components lib scripts` (no `--fix`, so unformatted code fails)
+2. Translations: `node scripts/check-locales.mjs`
+3. Build: `npm run build`
+
+A PR is not ready to merge until CI is green. Run these steps locally before pushing, so CI does not catch what you could have caught. The contrast check (item 3) and the browser check (item 4) are **not** in CI: run them yourself.
 
 ## Rules
 
@@ -71,6 +89,7 @@ There is no test suite. The build is the main safety net, because it prerenders 
 - Brand colors: `primary` and the `rose` palette; gray is `neutral`. Change theme colors in `tailwind.config.js`.
 - Global CSS only in `css/tailwind.css` and `css/prism.css` (code highlighting).
 - Every visible element needs a `dark:` variant when it sets a color.
+- Contrast is checked by `scripts/check-contrast.mjs` (WCAG: 4.5:1 for text, 3:1 for focus rings). Its color pairs are hard-coded: when you add or change a text, link or background color (in `tailwind.config.js` or as utility classes), update the pairs in the script too, then run it.
 
 ### Site configuration
 

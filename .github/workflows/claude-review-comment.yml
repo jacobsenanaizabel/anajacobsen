@@ -1,0 +1,66 @@
+name: Claude review on comment
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  review:
+    # Only on PRs, only when the comment starts with /review-blog, and only from you
+    if: >
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/review-blog') &&
+      github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: claude-review-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: React to the comment (👀 = started)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions -f content=eyes
+
+      - name: Checkout the PR code
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - run: npm ci
+      - run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run /review-blog
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          claude -p "/review-blog origin/master
+          There is no browser here: skip /check-ui and say the visual check is still open." \
+            --model "${{ vars.CLAUDE_MODEL || 'sonnet' }}" \
+            --max-turns 60 \
+            --allowedTools "Skill,Read,Glob,Grep,Bash(git diff:*),Bash(git status:*),Bash(git log:*),Bash(npm:*),Bash(npx:*),Bash(node scripts/*)" \
+            --disallowedTools "Edit,Write,Task,Agent,WebFetch,WebSearch" \
+            > report.md
+
+      - name: Post the report on the PR
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s report.md ]; then
+            gh pr comment ${{ github.event.issue.number }} --body-file report.md
+          else
+            gh pr comment ${{ github.event.issue.number }} --body "The review did not finish. Check the workflow logs."
+          fi
