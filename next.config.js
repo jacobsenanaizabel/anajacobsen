@@ -1,6 +1,7 @@
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
+const { withSentryConfig } = require('@sentry/nextjs/config')
 
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
@@ -52,7 +53,7 @@ const securityHeaders = [
   },
 ]
 
-module.exports = withBundleAnalyzer({
+const nextConfig = withBundleAnalyzer({
   reactStrictMode: true,
   i18n: {
     locales: ['en', 'es', 'pt', 'it'],
@@ -97,4 +98,16 @@ module.exports = withBundleAnalyzer({
 
     return config
   },
+})
+
+// Sentry: uploads source maps so errors show the original code. Needs SENTRY_AUTH_TOKEN,
+// SENTRY_ORG and SENTRY_PROJECT at build time (Vercel env vars); without them the build
+// still works and only skips the upload.
+module.exports = withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  telemetry: false,
 })
