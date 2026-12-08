@@ -70,7 +70,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                           {author.twitter && (
                             <Link
                               href={author.twitter}
-                              className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
+                              className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300"
                             >
                               {author.twitter.replace('https://twitter.com/', '@')}
                             </Link>
@@ -108,7 +108,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                         <h2 className="font-mono text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
                           {t('previousArticle')}
                         </h2>
-                        <div className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400">
+                        <div className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300">
                           <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
                         </div>
                       </div>
@@ -118,7 +118,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                         <h2 className="font-mono text-xs tracking-wide text-gray-800 uppercase dark:text-gray-400">
                           {t('nextArticle')}
                         </h2>
-                        <div className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400">
+                        <div className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300">
                           <Link href={`/blog/${next.slug}`}>{next.title}</Link>
                         </div>
                       </div>
@@ -129,7 +129,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
               <div className="pt-4 xl:pt-8">
                 <Link
                   href="/blog"
-                  className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
+                  className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300"
                 >
                   {t('backToBlog')}
                 </Link>

@@ -32,9 +32,9 @@ const PostCard = ({ slug, date, title, summary, tags = [], headingLevel = 'h2' }
         href={`/blog/${slug}`}
         prefetch={false}
         className="mt-auto pt-3 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300"
-        aria-label={t('readPost', { title })}
       >
         {t('readMore')}
+        <span className="sr-only">: {title}</span>
       </Link>
     </article>
   )

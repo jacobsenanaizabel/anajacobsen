@@ -47,7 +47,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                   <div className="pt-4 xl:pt-8">
                     <Link
                       href={`/blog/${prev.slug}`}
-                      className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
+                      className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300"
                     >
                       &larr; {prev.title}
                     </Link>
@@ -57,7 +57,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                   <div className="pt-4 xl:pt-8">
                     <Link
                       href={`/blog/${next.slug}`}
-                      className="text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
+                      className="text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300"
                     >
                       {next.title} &rarr;
                     </Link>
