@@ -280,14 +280,18 @@ export function mountField(host, opts = {}) {
     return hit.clone()
   }
 
+  /* The canvas size in CSS pixels, kept by the ResizeObserver below. toScreen
+     runs about twenty times a frame; measuring the canvas there would force a
+     layout every frame whenever React has just moved something on the page. */
+  const size = { w: 0, h: 0 }
+
   /** Where a world point lands on screen, in CSS pixels within the host. */
   const projected = new THREE.Vector3()
   function toScreen(v) {
-    const r = renderer.domElement.getBoundingClientRect()
     projected.copy(v).project(rig.camera)
     return {
-      x: ((projected.x + 1) / 2) * r.width,
-      y: ((1 - projected.y) / 2) * r.height,
+      x: ((projected.x + 1) / 2) * size.w,
+      y: ((1 - projected.y) / 2) * size.h,
       behind: projected.z > 1,
     }
   }
@@ -300,10 +304,15 @@ export function mountField(host, opts = {}) {
     return () => frameFns.delete(fn)
   }
 
-  function resize() {
-    const w = host.clientWidth
-    const h = host.clientHeight
+  /* Only the ResizeObserver calls this, and it always reports once right after
+     observe(). Its sizes come from a layout the browser has already done, so
+     reading them never forces one (clientWidth right after appendChild did). */
+  function resize([entry]) {
+    const w = Math.round(entry.contentRect.width)
+    const h = Math.round(entry.contentRect.height)
     if (!w || !h) return
+    size.w = w
+    size.h = h
     renderer.setSize(w, h, false)
     rig.resize(w, h)
     // Resizing clears the drawing buffer. Paint in the ResizeObserver turn
@@ -313,7 +322,6 @@ export function mountField(host, opts = {}) {
   }
   const ro = new ResizeObserver(resize)
   ro.observe(host)
-  resize()
 
   let raf = 0
   let last = performance.now()

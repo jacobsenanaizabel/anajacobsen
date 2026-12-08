@@ -33,22 +33,16 @@ const Card = ({ title, description, imgSrc, href }) => {
           ))}
         <div className="p-6">
           <h2 className="mb-3 font-serif text-2xl leading-8 font-semibold tracking-tight">
-            {href ? (
-              <Link href={href} aria-label={t('linkTo', { title })}>
-                {title}
-              </Link>
-            ) : (
-              title
-            )}
+            {href ? <Link href={href}>{title}</Link> : title}
           </h2>
-          <p className="prose mb-3 max-w-none text-rose-900">{description}</p>
+          <p className="prose mb-3 max-w-none text-rose-900 dark:text-gray-300">{description}</p>
           {href && (
             <Link
               href={href}
-              className="text-base leading-6 font-medium text-rose-900 hover:text-rose-600 dark:hover:text-rose-400"
-              aria-label={t('linkTo', { title })}
+              className="text-base leading-6 font-medium text-rose-900 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300"
             >
               {t('learnMore')}
+              <span className="sr-only">: {title}</span>
             </Link>
           )}
         </div>
