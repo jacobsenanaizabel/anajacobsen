@@ -17,17 +17,18 @@ This project is independent from the `glintt` monorepo above it. The parent `CLA
 
 ## Commands
 
-| Task                       | Command                           |
-| -------------------------- | --------------------------------- |
-| Install                    | `npm install`                     |
-| Dev server                 | `npm run dev`                     |
-| Dev with live post reload  | `npm start`                       |
-| Production build + sitemap | `npm run build`                   |
-| Serve production build     | `npm run serve`                   |
-| Lint (auto-fix)            | `npm run lint`                    |
-| Color contrast check       | `node scripts/check-contrast.mjs` |
-| New post (interactive)     | `npm run compose`                 |
-| Bundle analysis            | `npm run analyze`                 |
+| Task                          | Command                                    |
+| ----------------------------- | ------------------------------------------ |
+| Install                       | `npm install`                              |
+| Dev server                    | `npm run dev`                              |
+| Dev with live post reload     | `npm start`                                |
+| Production build + sitemap    | `npm run build`                            |
+| Serve production build        | `npm run serve`                            |
+| Lint (auto-fix)               | `npm run lint`                             |
+| Color contrast check          | `node scripts/check-contrast.mjs`          |
+| End-to-end tests (Playwright) | `npm run test:e2e` (after `npm run build`) |
+| New post (interactive)        | `npm run compose`                          |
+| Bundle analysis               | `npm run analyze`                          |
 
 ## Skills
 
@@ -40,9 +41,10 @@ A change is finished only when all of these pass:
 1. `npm run lint` exits with 0 errors (warnings are allowed).
 2. `npm run build` succeeds.
 3. `node scripts/check-contrast.mjs` exits with 0 (every color pair meets WCAG AA).
-4. If UI changed: the affected pages were opened and look right in **light and dark** mode, on desktop and mobile width. Use `/check-ui`.
+4. `npm run test:e2e` passes (Playwright: navigation, language switch, dark mode, SEO head tags, and axe WCAG 2.2 AA checks on the main pages, at desktop and mobile width). It runs against the production build: `npm run build` first. A server already on `:3000` is reused locally.
+5. If UI changed: the affected pages were opened and look right in **light and dark** mode, on desktop and mobile width. Use `/check-ui`.
 
-There is no test suite. The build is the main safety net, because it prerenders every page and post.
+There are no unit tests. The build prerenders every page and post; the E2E suite in `e2e/` checks the pages in a real browser.
 
 `/review-blog` runs all of the above in one go.
 
@@ -50,11 +52,12 @@ There is no test suite. The build is the main safety net, because it prerenders 
 
 `.github/workflows/ci.yml` runs on every pull request to `master` and on every push to `master`. It runs, in order:
 
-1. Lint: `npx eslint pages components lib scripts` (no `--fix`, so unformatted code fails)
+1. Lint: `npx eslint pages components lib scripts e2e` (no `--fix`, so unformatted code fails)
 2. Translations: `node scripts/check-locales.mjs`
 3. Build: `npm run build`
+4. End-to-end: `npm run test:e2e` (Chromium only; the HTML report is uploaded as an artifact when it fails)
 
-A PR is not ready to merge until CI is green. Run these steps locally before pushing, so CI does not catch what you could have caught. The contrast check (item 3) and the browser check (item 4) are **not** in CI: run them yourself.
+A PR is not ready to merge until CI is green. Run these steps locally before pushing, so CI does not catch what you could have caught. The contrast check (item 3) and the visual browser check (item 5) are **not** in CI: run them yourself.
 
 ## Rules
 

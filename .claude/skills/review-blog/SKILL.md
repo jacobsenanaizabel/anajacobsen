@@ -26,6 +26,7 @@ Run all of them, even when one fails, and keep the output of each:
 | Translations | `node scripts/check-locales.mjs`          | Same keys in every `data/locales/*.json`              |
 | Contrast     | `node scripts/check-contrast.mjs`         | Not in CI                                             |
 | Build        | `npm run build`                           | Prerenders every page and post                        |
+| E2E          | `npm run test:e2e`                        | After the build. If Chromium is missing, say so       |
 
 The build regenerates `public/sitemap.xml` and `public/feed.xml`. They are not tracked by git, so that is expected and not a finding.
 
@@ -71,7 +72,7 @@ Read every changed file in full, not only the diff hunks. Check what applies:
 
 ## 4. Browser check
 
-If any UI file or locale file changed, run `/check-ui` with the affected pages and include its table in the report. If Chrome is not available, say that item 4 of the definition of done is still open.
+If any UI file or locale file changed, run `/check-ui` with the affected pages and include its table in the report. If Chrome is not available, say that item 5 of the definition of done is still open.
 
 ## 5. Report
 

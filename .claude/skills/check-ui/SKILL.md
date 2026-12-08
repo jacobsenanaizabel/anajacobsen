@@ -1,12 +1,12 @@
 ---
 name: check-ui
-description: Open the blog in Chrome (Claude in Chrome) and check the pages affected by the current change in light and dark mode, at desktop and mobile width. Use for item 4 of the definition of done in CLAUDE.md, whenever UI, styles, templates, components or locale strings changed.
+description: Open the blog in Chrome (Claude in Chrome) and check the pages affected by the current change in light and dark mode, at desktop and mobile width. Use for item 5 of the definition of done in CLAUDE.md, whenever UI, styles, templates, components or locale strings changed.
 argument-hint: '[paths to check, e.g. / /blog/hi-stranger /pt/about]'
 ---
 
 # Check the UI in the browser
 
-Item 4 of the definition of done: every affected page looks right in **light and dark** mode, at **desktop and mobile** width. Do it with the Claude in Chrome tools (`mcp__claude-in-chrome__*`). Read the `claude-in-chrome` skill first if it has not been loaded in this session.
+Item 5 of the definition of done: every affected page looks right in **light and dark** mode, at **desktop and mobile** width. Do it with the Claude in Chrome tools (`mcp__claude-in-chrome__*`). Read the `claude-in-chrome` skill first if it has not been loaded in this session.
 
 ## 1. Choose the pages
 

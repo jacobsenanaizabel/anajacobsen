@@ -38,10 +38,25 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npx eslint pages components lib scripts
+        run: npx eslint pages components lib scripts e2e
 
       - name: Check translations
         run: node scripts/check-locales.mjs
 
       - name: Build
         run: npm run build
+
+      # Navigation, i18n, dark mode, SEO tags and WCAG (axe) against the build above
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
